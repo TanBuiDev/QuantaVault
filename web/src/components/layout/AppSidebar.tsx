@@ -10,6 +10,7 @@ import {
   Search,
   Layers,
   GraduationCap,
+  ListChecks,
   BookOpen,
   ChevronDown,
   ChevronRight,
@@ -35,7 +36,8 @@ export function AppSidebar({ courses = [] }: { courses?: CourseNavigationItem[] 
   const isProblemsRoute = pathname?.startsWith("/problems");
   const isCoursesRoute = pathname?.startsWith("/courses");
   const isCourseIndex = pathname === "/courses" || pathname === "/courses/";
-  const isInterviewRoute = pathname?.startsWith("/interview");
+  const isPracticeRoute = pathname?.startsWith("/interview/practice");
+  const isInterviewRoute = pathname === "/interview" || pathname === "/interview/";
 
   // Keep the current course visible; then prefer the most recently studied courses.
   // Names, links and lesson counts all come from the course registry in root layout.
@@ -51,7 +53,7 @@ export function AppSidebar({ courses = [] }: { courses?: CourseNavigationItem[] 
   // Accordion state for Top 150 algorithms tree
   const [problemsTreeOpen, setProblemsTreeOpen] = useState(() => {
     // Default open on problems route or home page, closed when actively on courses or interview
-    return !isCoursesRoute && !isInterviewRoute;
+    return !isCoursesRoute && !isInterviewRoute && !isPracticeRoute;
   });
 
   function openSearch() {
@@ -168,6 +170,10 @@ export function AppSidebar({ courses = [] }: { courses?: CourseNavigationItem[] 
 
             <div>
               <h2 className={styles.heading}>Cẩm Nang Phỏng Vấn</h2>
+              <Link href="/interview/practice/" aria-current={isPracticeRoute ? "page" : undefined} className={styles.item}>
+                <ListChecks aria-hidden="true" className="size-4 shrink-0" />
+                <span>Java · 110 câu, 22 buổi</span>
+              </Link>
               <Link href="/interview" aria-current={isInterviewRoute ? "page" : undefined} className={styles.item}>
                 <GraduationCap aria-hidden="true" className="size-4 shrink-0" />
                 <span className="truncate">Phỏng vấn Java & Microservices</span>
@@ -206,6 +212,7 @@ export function AppSidebar({ courses = [] }: { courses?: CourseNavigationItem[] 
           {[
             { href: "/", title: "Dashboard Tổng Quan", Icon: LayoutDashboard, active: pathname === "/" },
             { href: "/courses", title: "Khóa Học & Lộ Trình", Icon: BookOpen, active: isCoursesRoute },
+            { href: "/interview/practice/", title: "Java · 110 câu, 22 buổi", Icon: ListChecks, active: isPracticeRoute },
             { href: "/interview", title: "Phỏng Vấn Java", Icon: GraduationCap, active: isInterviewRoute },
             { href: "/problems", title: "Luyện Giải Thuật 150", Icon: Code2, active: isProblemsRoute },
           ].map(({ href, title, Icon, active }) => (

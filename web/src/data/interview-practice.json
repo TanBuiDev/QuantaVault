@@ -1,0 +1,574 @@
+[
+  {
+    "label": "Java nền tảng",
+    "questions": [
+      {
+        "id": "q-042",
+        "drill": "### Luyện trả lời\n\nEm dùng JDK để biên dịch và chạy chương trình. JRE là môi trường chạy gồm JVM và các thư viện cần thiết. JVM thực thi bytecode và quản lý bộ nhớ.\n\n**Ví dụ** javac Cart.java tạo Cart.class, java Cart khởi chạy JVM.\n\n### Hỏi sâu thêm\n\n**Máy chủ cần javac không?** Không nếu chỉ chạy bản đã biên dịch.\n\n**Biên dịch Java 21 chạy trên 17 được không?** Cần nhắm phiên bản tương thích bằng --release 17 và kiểm tra cả thư viện.\n\n**Lỗi dễ mắc** · Đồng nhất JVM với toàn bộ JDK."
+      },
+      {
+        "id": "q-046",
+        "drill": "### Luyện trả lời\n\nKiểu nguyên thủy giữ giá trị như số lượng. Biến kiểu tham chiếu giữ một giá trị trỏ tới đối tượng hoặc null. Hai biến có thể cùng trỏ tới một giỏ hàng.\n\n**Ví dụ** int b = a rồi tăng b không đổi a. Với List B = A, B.clear() làm A rỗng.\n\n### Hỏi sâu thêm\n\n**Biến cục bộ int tự bằng 0?** Phải gán trước khi đọc.\n\n**Integer có thể null không?** Có, mở hộp null gây NullPointerException.\n\n**Lỗi dễ mắc** · Cho rằng sao chép tham chiếu tạo bản sao đối tượng."
+      },
+      {
+        "id": "q-051",
+        "drill": "### Luyện trả lời\n\nJava luôn truyền theo giá trị. Khi truyền giỏ hàng, hàm nhận bản sao của tham chiếu nên sửa được giỏ chung nhưng không thể gán lại biến của bên gọi.\n\n**Ví dụ** cart.clear() làm rỗng giỏ gốc. cart = new ArrayList&lt;>() chỉ đổi biến trong hàm.\n\n### Hỏi sâu thêm\n\n**Đổi chỗ hai biến bằng swap(a,b) được không?** Gán lại hai tham số chỉ đổi bản sao.\n\n**Muốn tránh sửa giỏ gốc?** Sao chép danh sách và cả phần tử nếu chúng có thể thay đổi.\n\n**Lỗi dễ mắc** · Gọi Java là pass-by-reference vì thấy đối tượng bị sửa."
+      },
+      {
+        "id": "q-052",
+        "drill": "### Luyện trả lời\n\nBiến final chỉ được gán một lần. Phương thức final không cho lớp con ghi đè, lớp final không cho kế thừa. Em dùng final cho dependency bắt buộc.\n\n**Ví dụ** final List&lt;String> ids = new ArrayList&lt;>(), sau đó ids.add(\"A\") vẫn hợp lệ.\n\n### Hỏi sâu thêm\n\n**Có thể gán field final trong constructor?** Có, mọi đường khởi tạo bình thường phải gán đúng một lần.\n\n**final có làm danh sách an toàn đa luồng?** Không, dữ liệu bên trong vẫn thay đổi được.\n\n**Lỗi dễ mắc** · Đồng nhất final với bất biến sâu."
+      },
+      {
+        "id": "q-054",
+        "drill": "### Luyện trả lời\n\nVới số nguyên thủy em so giá trị bằng ==. Với hai tham chiếu, == kiểm tra cùng đối tượng. equals kiểm tra theo quy tắc của lớp, chẳng hạn nội dung chuỗi.\n\n**Ví dụ** new String(\"A\") == \"A\" cho false, còn \"A\".equals(new String(\"A\")) cho true.\n\n### Hỏi sâu thêm\n\n**Cả hai có thể null?** Dùng Objects.equals(a,b).\n\n**Lớp không override equals?** Object mặc định so danh tính.\n\n**Lỗi dễ mắc** · Dùng == để so mã đơn lấy từ HTTP."
+      }
+    ]
+  },
+  {
+    "label": "Chuỗi và hướng đối tượng",
+    "questions": [
+      {
+        "id": "q-087",
+        "drill": "### Luyện trả lời\n\nMột String đã tạo giữ nguyên nội dung. Em có thể chia sẻ nó giữa các nơi và dùng làm khóa ổn định. Các phép biến đổi trả về kết quả để người gọi sử dụng.\n\n**Ví dụ** String sku = \" ab \". Gọi sku.trim() rồi bỏ kết quả thì sku vẫn có khoảng trắng.\n\n### Hỏi sâu thêm\n\n**Có cần final để chuỗi bất biến?** Không, final chỉ ngăn gán lại biến.\n\n**Nối hàng nghìn dòng?** Dùng StringBuilder trong vòng lặp để giảm đối tượng tạm.\n\n**Lỗi dễ mắc** · Quên nhận giá trị trả về từ replace hoặc trim."
+      },
+      {
+        "id": "q-061",
+        "drill": "### Luyện trả lời\n\nEm tổ chức chương trình quanh đối tượng có dữ liệu và hành vi. Order đóng gói trạng thái, Payment mô tả thao tác thanh toán, các cách thanh toán có thể thay thế nhau qua đa hình. Kế thừa cho phép chuyên biệt hóa kiểu.\n\n**Ví dụ** Gọi order.cancel() để chính đơn kiểm tra trạng thái trước khi hủy.\n\n### Hỏi sâu thêm\n\n**Sao không public setter?** Setter tùy ý có thể đưa đơn đã giao về trạng thái mới.\n\n**Trừu tượng nằm ở đâu?** Người gọi biết pay(amount) mà không cần biết giao thức ngân hàng.\n\n**Lỗi dễ mắc** · Chỉ kể tên bốn trụ cột mà không chỉ ra quyết định thiết kế."
+      },
+      {
+        "id": "q-057",
+        "drill": "### Luyện trả lời\n\nOverload là cùng tên nhưng khác danh sách tham số, chọn khi biên dịch. Override là lớp con cung cấp hành vi mới cho phương thức instance được kế thừa, được chọn theo đối tượng lúc chạy.\n\n**Ví dụ** Payment p = new CardPayment(). Gọi p.pay(100) chạy bản ghi đè của CardPayment.\n\n### Hỏi sâu thêm\n\n**Chỉ đổi kiểu trả về có overload không?** Không đủ để tạo chữ ký khác.\n\n**Vì sao dùng @Override?** Compiler phát hiện khi vô tình viết sai chữ ký.\n\n**Lỗi dễ mắc** · Nói mọi lời gọi đều được chọn theo kiểu lúc chạy."
+      },
+      {
+        "id": "q-067",
+        "title": "Giỏ hàng có nhiều cách giảm giá. Khi nào dùng interface, khi nào dùng abstract class?",
+        "drill": "### Luyện trả lời\n\nEm dùng interface khi các cách giảm giá cần chung hợp đồng. Em chọn lớp trừu tượng khi các lớp con thực sự chung trạng thái hoặc quy trình khởi tạo.\n\n**Ví dụ** Discount.amountOff(200000) có thể trả 20000 nếu giảm 10% hoặc 30000 với phiếu cố định.\n\n### Hỏi sâu thêm\n\n**Một lớp có mấy lớp cha trực tiếp?** Tối đa một, nhưng có thể triển khai nhiều interface.\n\n**Interface có code dùng chung được không?** Có thể có default method, nhưng không có field riêng cho từng instance.\n\n**Lỗi dễ mắc** · Tạo cây kế thừa chỉ để dùng chung một hàm tiện ích.",
+        "extra": "### Tình huống thực tế\n\nGiả sử giảm theo hạng thành viên và giảm theo mã đều tính số tiền được trừ. Giỏ hàng chỉ cần biết cách gọi chính sách đã chọn.\n\n```java\ninterface Discount {\n    long amountOff(long subtotal);\n}\n\n// Đơn vị là đồng, subtotal không âm\nDiscount tenPercent = subtotal -> subtotal / 10;\nDiscount voucher = subtotal -> Math.min(30_000L, subtotal);\n```\n\nVới giỏ 200.000 đồng, hai chính sách trả về 20.000 và 30.000. Em có thể kiểm thử từng cách tính độc lập. Nếu cả hai cần lưu hạn mức và kiểm tra hạn mức trong constructor, một lớp cơ sở có thể giữ trường `final` và đóng gói bước kiểm tra đó.\n\n### Câu hỏi mở rộng\n\n**Interface có `default` method rồi, còn cần lớp cơ sở không?**\n\nPhương thức mặc định chia sẻ được hành vi. Interface không có constructor hay biến trạng thái riêng cho từng đối tượng. Một lớp chỉ kế thừa trực tiếp một lớp cha nhưng có thể triển khai nhiều interface. Nếu chỉ cần dùng chung cách kiểm tra hạn mức, em cũng có thể tách nó thành một đối tượng dùng chung."
+      },
+      {
+        "id": "q-077",
+        "drill": "### Luyện trả lời\n\nKế thừa mô tả quan hệ thay thế được cho nhau. Composition ghép hành vi qua đối tượng thành phần. Em chọn composition khi chính sách có thể đổi độc lập với nghiệp vụ.\n\n**Ví dụ** Checkout nhận ShippingPolicy qua constructor thay vì tạo FastCheckout, SlowCheckout cho từng hãng.\n\n### Hỏi sâu thêm\n\n**Đổi cách tính phí khi chạy?** Chọn policy theo dữ liệu của đơn.\n\n**Khi nào kế thừa hợp lý?** Khi mọi lớp con giữ đúng hợp đồng lớp cha và có chung hành vi ổn định.\n\n**Lỗi dễ mắc** · Đánh đồng việc dùng lại vài dòng code với quan hệ cha con."
+      }
+    ]
+  },
+  {
+    "label": "SOLID và Collections",
+    "questions": [
+      {
+        "id": "q-081",
+        "drill": "### Luyện trả lời\n\nEm dùng SOLID để giới hạn phạm vi thay đổi. Tách trách nhiệm, mở rộng qua hợp đồng, giữ khả năng thay thế, chia interface theo nhu cầu và để nghiệp vụ phụ thuộc vào abstraction.\n\n**Ví dụ** Checkout gọi PaymentGateway. Thêm ví điện tử bằng adapter mới, giữ logic tính tiền ở Checkout.\n\n### Hỏi sâu thêm\n\n**Vi phạm LSP trông thế nào?** Gateway hứa hoàn tiền nhưng một lớp con luôn ném lỗi không hỗ trợ.\n\n**Áp dụng ISP thế nào?** Tách Refundable khỏi chức năng thu tiền khi có cổng chỉ hỗ trợ thu.\n\n**Lỗi dễ mắc** · Tạo interface cho mọi class mà không có nhu cầu tách phụ thuộc."
+      },
+      {
+        "id": "q-108",
+        "drill": "### Luyện trả lời\n\nEm chọn List cho dãy có vị trí và có thể trùng, Set khi cần duy nhất, Map khi tra giá trị theo khóa. Cách duy trì thứ tự phụ thuộc implementation.\n\n**Ví dụ** Hai lần quét A tạo List [A,A], Set {A} hoặc Map {A=2} nếu cộng dồn.\n\n### Hỏi sâu thêm\n\n**Map có phải Collection không?** Map là nhánh riêng, có các view keySet, values và entrySet.\n\n**Cần giữ thứ tự thêm và loại trùng?** Dùng LinkedHashSet.\n\n**Lỗi dễ mắc** · Dùng Set rồi mong biết mỗi món đã xuất hiện mấy lần."
+      },
+      {
+        "id": "q-111",
+        "drill": "### Luyện trả lời\n\nArrayList dùng mảng nên truy cập theo chỉ số nhanh và thường phù hợp danh sách đọc nhiều. LinkedList dùng các nút nối đôi, liên kết lại nhanh nếu đã ở đúng vị trí.\n\n**Ví dụ** Chèn giữa danh sách bằng add(i,x) vẫn có thể tốn O(n) ở cả hai vì dịch phần tử hoặc tìm nút.\n\n### Hỏi sâu thêm\n\n**Đã có ListIterator tại vị trí chèn?** LinkedList có thể chèn O(1) tại đó.\n\n**Làm hàng đợi trong một luồng?** Em thường thử ArrayDeque trước.\n\n**Lỗi dễ mắc** · Khẳng định LinkedList luôn chèn nhanh hơn."
+      },
+      {
+        "id": "q-091",
+        "drill": "### Luyện trả lời\n\nNếu hai khóa bằng nhau theo equals thì hashCode phải giống nhau. Mã băm giúp thu hẹp nơi tìm, còn equals phân biệt các ứng viên. Em giữ trường định danh ổn định khi dùng làm khóa.\n\n**Ví dụ** Thêm ProductCode(\"A\") vào HashSet rồi tìm bằng một instance khác cùng mã phải được true.\n\n### Hỏi sâu thêm\n\n**Chỉ override equals?** Hai khóa bằng nhau có thể khác hash và tìm không thấy.\n\n**Thay mã sau khi thêm?** Lần tìm sau có thể đi sai bucket.\n\n**Lỗi dễ mắc** · Suy ra hai đối tượng bằng nhau chỉ vì cùng mã băm.",
+        "extra": "### Câu hỏi mở rộng\n\n**Nếu mọi `ProductCode` đều trả về mã băm 1 thì `contains()` còn đúng không?**\n\nCó, nếu `equals()` đúng và các trường định danh ổn định. Mọi khóa rơi vào cùng bucket nên phải phân biệt nhiều ứng viên hơn. Đây là vấn đề hiệu năng. Ngược lại, hai khóa bằng nhau mà khác mã băm có thể khiến lần tra cứu bỏ sót dữ liệu."
+      },
+      {
+        "id": "q-112",
+        "title": "HashMap tìm sản phẩm thế nào? Thêm cùng một mã hai lần thì giỏ có mấy dòng?",
+        "drill": "### Luyện trả lời\n\nHashMap dùng mã băm để chọn bucket và kiểm tra khóa tại đó. put với khóa đã tồn tại thay giá trị cũ, còn merge cho phép cộng số lượng.\n\n**Ví dụ** put(\"A\",2), put(\"A\",3), merge(\"A\",1,Integer::sum) tạo một dòng có số lượng 4.\n\n### Hỏi sâu thêm\n\n**Hai khóa khác nhau cùng bucket?** Chúng vẫn có thể cùng tồn tại.\n\n**get trả null có chắc thiếu khóa?** Không nếu map cho phép giá trị null, hãy kiểm tra containsKey.\n\n**Lỗi dễ mắc** · Hứa thời gian O(1) cho mọi trường hợp.",
+        "extra": "### Tình huống thực tế\n\nThử dự đoán ba số được in ra trước khi chạy đoạn sau.\n\n```java\nMap<String, Integer> cart = new HashMap<>();\ncart.put(\"P01\", 2);\nInteger old = cart.put(new String(\"P01\"), 3);\ncart.merge(\"P01\", 1, Integer::sum);\nSystem.out.println(old + \" \" + cart.size() + \" \" + cart.get(\"P01\"));\n```\n\nKết quả là **2 1 4**. Hai chuỗi khác đối tượng nhưng bằng nhau theo nội dung. Lần `put` thứ hai trả về 2 và lưu 3. Sau đó `merge` cộng thêm 1. Nếu hai mã khác nhau rơi vào cùng bucket, chúng vẫn có thể cùng tồn tại vì phép so sánh khóa phân biệt được chúng.\n\n### Câu hỏi mở rộng\n\n**Có thể cam kết mọi lần tra cứu đều O(1) không?**\n\nThời gian trung bình gần O(1) khi mã băm phân bố tốt. Va chạm nhiều làm tăng chi phí tìm khóa. Một lần thêm còn có thể kích hoạt việc mở rộng bảng. `HashMap` cũng không đảm bảo thứ tự duyệt hay an toàn khi nhiều luồng cùng sửa."
+      }
+    ]
+  },
+  {
+    "label": "Sắp xếp và xử lý dữ liệu",
+    "questions": [
+      {
+        "id": "q-118",
+        "drill": "### Luyện trả lời\n\nComparable định nghĩa thứ tự tự nhiên ngay trên kiểu. Comparator đặt quy tắc bên ngoài nên em dùng khi cùng sản phẩm có nhiều cách sắp xếp.\n\n**Ví dụ** Comparator.comparing(Product::price).thenComparing(Product::id) dùng ID để phân định khi bằng giá.\n\n### Hỏi sâu thêm\n\n**Vì sao tránh a.price - b.price?** Phép trừ số nguyên có thể tràn, nên dùng Integer.compare.\n\n**TreeSet coi hai phần tử thế nào khi compare trả 0?** Chúng chiếm cùng một vị trí theo thứ tự tập.\n\n**Lỗi dễ mắc** · Quên tiêu chí phụ làm mất sản phẩm cùng giá trong TreeSet."
+      },
+      {
+        "id": "q-149",
+        "title": "Đọc tệp giá gặp IOException, số lượng âm gây IllegalArgumentException. Lỗi nào bắt buộc phải xử lý?",
+        "drill": "### Luyện trả lời\n\nVới checked exception như IOException, em phải bắt hoặc khai báo throws. IllegalArgumentException là unchecked nên compiler không ép xử lý. Em quyết định cách phản hồi ở tầng có đủ ngữ cảnh.\n\n**Ví dụ** Đọc tệp giá lỗi thì dừng nhập và ghi nguyên nhân. Số lượng âm thì từ chối trước khi ghi.\n\n### Hỏi sâu thêm\n\n**Muốn đổi sang lỗi nghiệp vụ?** Truyền exception gốc vào constructor làm cause.\n\n**throws có xử lý lỗi không?** Nó khai báo lỗi có thể truyền ra ngoài.\n\n**Lỗi dễ mắc** · Trả danh sách rỗng khi không đọc được tệp, khiến lỗi trông như dữ liệu hợp lệ.",
+        "extra": "### Tình huống thực tế\n\nNếu không đọc được bảng giá, trả về danh sách rỗng có thể khiến người gọi hiểu nhầm cửa hàng chưa có sản phẩm. Em để tầng nhập liệu quyết định có thử lại hay báo lỗi.\n\n```java\nList<String> loadPrices(Path path) throws IOException {\n    return Files.readAllLines(path);\n}\n\nvoid validateQuantity(int quantity) {\n    if (quantity <= 0) {\n        throw new IllegalArgumentException(\"Số lượng phải dương\");\n    }\n}\n```\n\nXóa `throws IOException` mà không thêm `catch` sẽ làm hàm đầu không biên dịch. Với hàm thứ hai, em kiểm thử đầu vào 0 và xác nhận giỏ hàng chưa bị thay đổi.\n\n### Câu hỏi mở rộng\n\n**Nếu tầng nghiệp vụ muốn ẩn chi tiết đọc tệp thì sao?**\n\nEm có thể bắt `IOException` và ném `new PriceImportException(\"Không đọc được bảng giá\", e)` với lớp ngoại lệ có constructor tương ứng. Giữ nguyên nguyên nhân giúp truy vết. Việc đổi loại ngoại lệ cũng ảnh hưởng quy tắc rollback mặc định của Spring."
+      },
+      {
+        "id": "q-153",
+        "drill": "### Luyện trả lời\n\nEm dùng try-with-resources với AutoCloseable để Java tự đóng tài nguyên kể cả khi xử lý thất bại. Điều này đặc biệt hữu ích với tệp và kết nối JDBC.\n\n**Ví dụ** try (var lines = Files.lines(path)) { return lines.count(); } đóng stream khi rời khối.\n\n### Hỏi sâu thêm\n\n**Nhiều tài nguyên đóng theo thứ tự nào?** Ngược thứ tự khởi tạo.\n\n**Cả thân hàm và close đều lỗi?** Lỗi trong thân được giữ chính, xem lỗi đóng bằng getSuppressed().\n\n**Lỗi dễ mắc** · Trông chờ GC trả connection về pool đúng lúc."
+      },
+      {
+        "id": "q-132",
+        "drill": "### Luyện trả lời\n\nCollection giữ phần tử. Stream mô tả chuỗi thao tác trên nguồn dữ liệu, thường chỉ thực thi khi có terminal operation. Em tạo stream mới cho mỗi lượt xử lý.\n\n**Ví dụ** orders.stream().filter(Order::paid).count() đếm đơn đã trả tiền và giữ nguyên danh sách đầu vào.\n\n### Hỏi sâu thêm\n\n**Dùng stream lần hai?** Stream đã tiêu thụ không được tái sử dụng.\n\n**filter có tạo danh sách không?** Nó trả stream trung gian, cần thu kết quả nếu muốn danh sách.\n\n**Lỗi dễ mắc** · Dùng map chỉ để thay đổi dữ liệu bên ngoài."
+      },
+      {
+        "id": "q-134",
+        "drill": "### Luyện trả lời\n\nmap biến mỗi phần tử thành một kết quả. flatMap nhận nhiều kết quả cho mỗi phần tử rồi nối thành một luồng phẳng, phù hợp khi đơn chứa danh sách dòng hàng.\n\n**Ví dụ** orders.stream().flatMap(o -> o.lines().stream()).count() trả 5 nếu hai đơn có 2 và 3 dòng.\n\n### Hỏi sâu thêm\n\n**Dùng map(Order::lines) rồi count?** Kết quả là 2 danh sách.\n\n**Đơn rỗng thì sao?** Luồng con rỗng không thêm phần tử.\n\n**Lỗi dễ mắc** · Nhầm số đơn với số dòng hàng."
+      }
+    ]
+  },
+  {
+    "label": "Spring và kiến trúc ứng dụng",
+    "questions": [
+      {
+        "id": "q-007",
+        "drill": "### Luyện trả lời\n\nSpring Framework cung cấp container quản lý bean, MVC và transaction. Spring Boot dùng các thành phần đó, thêm starter và cấu hình tự động để giảm phần thiết lập ban đầu. IoC giao việc quản lý đối tượng cho container, DI là cách container cung cấp các dependency cho đối tượng.\n\n**Ví dụ** Với starter web MVC và cấu hình mặc định, ứng dụng có thể chạy kèm máy chủ nhúng.\n\n### Hỏi sâu thêm\n\n**Boot có thay Spring không?** Ứng dụng Boot vẫn dùng container của Spring.\n\n**Muốn biết cấu hình nào được áp dụng?** Xem báo cáo điều kiện khi chạy ở chế độ debug.\n\n**Lỗi dễ mắc** · Nói chỉ cần thêm dependency thì mọi tính năng đều bật."
+      },
+      {
+        "id": "q-192",
+        "title": "Dependency Injection giúp kiểm thử phí giao hàng khi chưa có API vận chuyển thế nào?",
+        "drill": "### Luyện trả lời\n\nDI là nhận dependency từ bên ngoài. Em dùng constructor để thể hiện rõ dependency bắt buộc và có thể kiểm thử với một bản thay thế đơn giản.\n\n**Ví dụ** new Checkout(area -> 15000) cho phép kiểm tra đơn 100000 có tổng 115000 mà không gọi mạng.\n\n### Hỏi sâu thêm\n\n**DI có cần Spring không?** Có thể tự truyền dependency bằng Java thuần.\n\n**Hai bean cùng kiểu?** Chỉ rõ Qualifier hoặc chọn Primary khi có một mặc định.\n\n**Lỗi dễ mắc** · Tự new client mạng ngay trong hàm tính tổng.",
+        "extra": "### Tình huống thực tế\n\nGiả sử đơn nội thành có phí 15.000 đồng. Em muốn kiểm tra việc cộng phí độc lập với cách nhà vận chuyển báo giá.\n\n```java\ninterface Shipping {\n    long fee(String area);\n}\n\n@Service\nclass Checkout {\n    private final Shipping shipping;\n\n    Checkout(Shipping shipping) {\n        this.shipping = shipping;\n    }\n\n    long total(long subtotal, String area) {\n        return subtotal + shipping.fee(area);\n    }\n}\n```\n\nTrong test, `new Checkout(area -> 15_000).total(100_000, \"A\")` phải trả về 115.000. Test này phát hiện việc quên cộng phí. Để kiểm tra kết nối thật, em cần một bài kiểm thử riêng cho lớp gọi API.\n\n### Câu hỏi mở rộng\n\n**Nếu Spring tìm thấy hai bean `Shipping` thì chọn cách nào?**\n\nNếu muốn cố định nhà vận chuyển cho service này, em chỉ rõ `@Qualifier` ở tham số constructor. Nếu khách chọn nhà vận chuyển theo từng đơn, em truyền các lựa chọn vào service và chọn theo dữ liệu của đơn lúc chạy."
+      },
+      {
+        "id": "q-195",
+        "drill": "### Luyện trả lời\n\nBean là đối tượng do container Spring quản lý. Container đọc định nghĩa, tạo đối tượng, cung cấp dependency và gọi các bước vòng đời theo scope.\n\n**Ví dụ** Khai báo Clock bằng @Bean để các service cùng nhận nguồn thời gian và có thể thay bằng Clock.fixed trong test.\n\n### Hỏi sâu thêm\n\n**new OrderService() tự thành bean không?** Không nếu không đăng ký vào container.\n\n**Hai định nghĩa cùng class được không?** Được, cần phân biệt bean khi inject.\n\n**Lỗi dễ mắc** · Cho rằng mọi object của ứng dụng đều là bean."
+      },
+      {
+        "id": "q-199",
+        "drill": "### Luyện trả lời\n\nComponent đánh dấu thành phần tổng quát. Service diễn đạt nghiệp vụ, Repository diễn đạt truy cập dữ liệu. Cả hai là stereotype chuyên biệt của Component.\n\n**Ví dụ** OrderService điều phối tạo đơn và gọi OrderRepository để lưu.\n\n### Hỏi sâu thêm\n\n**Repository có gì ngoài tên?** Có thể tham gia dịch ngoại lệ persistence khi có hạ tầng tương ứng.\n\n**Service có tự mở transaction?** Cần khai báo biên giao dịch phù hợp.\n\n**Lỗi dễ mắc** · Gắn Service rồi mặc định mọi phương thức đều có transaction."
+      },
+      {
+        "id": "q-022",
+        "drill": "### Luyện trả lời\n\nController chuyển HTTP thành lời gọi nghiệp vụ. Service phối hợp quy tắc và giao dịch. Repository che chi tiết đọc ghi. Em đặt kiểm tra có được hủy đơn hay không ở nghiệp vụ.\n\n**Ví dụ** DELETE /orders/8 đi qua controller, service kiểm tra trạng thái rồi repository lưu thay đổi.\n\n### Hỏi sâu thêm\n\n**Cron job cần hủy đơn thì sao?** Dùng lại nghiệp vụ mà không cần HTTP.\n\n**Repository nên trả ResponseEntity không?** Không nên buộc tầng dữ liệu biết hợp đồng HTTP.\n\n**Lỗi dễ mắc** · Đặt quy tắc hủy trong controller khiến tác vụ nền có thể bỏ qua."
+      }
+    ]
+  },
+  {
+    "label": "Giao dịch và SQL",
+    "questions": [
+      {
+        "id": "q-190",
+        "title": "Vì sao gọi `this.saveOrder()` có thể khiến `@Transactional` không mở giao dịch?",
+        "drill": "### Luyện trả lời\n\nSpring thường áp dụng transaction qua proxy. Lời gọi nội bộ trên this không đi qua proxy nên quy tắc của hàm được gọi có thể không có hiệu lực.\n\n**Ví dụ** checkout() gọi this.saveOrder() thì chỉ đặt @Transactional trên saveOrder chưa đảm bảo cả luồng có giao dịch.\n\n### Hỏi sâu thêm\n\n**Sửa ở đâu?** Đặt biên ở checkout được gọi qua bean hoặc tách bean.\n\n**Nếu ngoài đã có transaction?** Thao tác vẫn có thể tham gia giao dịch ngoài nhưng REQUIRES_NEW nội bộ không tự tạo giao dịch mới.\n\n**Lỗi dễ mắc** · Test bằng mock rồi kết luận rollback thật đã hoạt động.",
+        "extra": "### Tình huống thực tế\n\nGiả sử chưa có giao dịch ở phía gọi. Controller gọi `checkout()` trên bean sau.\n\n```java\n@Service\nclass OrderService {\n    public void checkout() {\n        this.saveOrder();\n    }\n\n    @Transactional\n    public void saveOrder() {\n        // Ghi đơn, trừ kho rồi phát sinh RuntimeException\n    }\n}\n```\n\nHai thao tác ghi có thể không cùng rollback. Nếu cả hai phải thành công cùng nhau, em đặt `@Transactional` trên `checkout()` được controller gọi qua proxy, hoặc đưa phần ghi vào bean khác và gọi qua bean đó. Em kiểm tra bằng cách gây lỗi sau lần ghi đầu và đọc lại DB trong giao dịch độc lập.\n\n### Câu hỏi mở rộng\n\n**Nếu `checkout()` đã có transaction và `saveOrder()` dùng `REQUIRES_NEW` thì sao?**\n\nKhi gọi nội bộ như trên, quy tắc `REQUIRES_NEW` không được proxy áp dụng. Các thao tác tham gia giao dịch hiện tại vẫn có thể chạy trong giao dịch ngoài. Với cấu hình mặc định, `RuntimeException` thoát ra ngoài thường gây rollback, còn checked exception cần cấu hình phù hợp như `rollbackFor`."
+      },
+      {
+        "id": "q-325",
+        "drill": "### Luyện trả lời\n\nKhóa ngoại yêu cầu giá trị tham chiếu hợp lệ theo khóa được tham chiếu. Em dùng để ngăn tạo dòng hàng trỏ tới đơn không tồn tại.\n\n**Ví dụ** order_id BIGINT NOT NULL REFERENCES orders(id) buộc mỗi dòng có đơn cha.\n\n### Hỏi sâu thêm\n\n**Xóa đơn cha thì sao?** Tùy quy tắc xóa, có thể bị chặn hoặc xóa theo nếu khai báo CASCADE.\n\n**PostgreSQL tự tạo index bên con?** Không, cân nhắc thêm cho truy vấn theo order_id.\n\n**Lỗi dễ mắc** · Tưởng khóa ngoại tự cấm null."
+      },
+      {
+        "id": "q-328",
+        "drill": "### Luyện trả lời\n\nINNER JOIN chỉ trả các cặp khớp. LEFT JOIN giữ mọi dòng bên trái và điền null bên phải khi không khớp. Em dùng LEFT JOIN khi cần cả khách chưa mua.\n\n**Ví dụ** SELECT c.id, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id cho khách chưa mua kết quả 0.\n\n### Hỏi sâu thêm\n\n**Đếm bằng COUNT(*)?** Dòng bù null vẫn được tính thành 1.\n\n**Chỉ đếm đơn PAID mà vẫn giữ khách chưa mua?** Đặt điều kiện trạng thái trong ON.\n\n**Lỗi dễ mắc** · Lọc cột bên phải ở WHERE làm mất dòng bù null."
+      },
+      {
+        "id": "q-330",
+        "drill": "### Luyện trả lời\n\nWHERE lọc dòng trước khi nhóm. HAVING lọc kết quả nhóm. Em lọc đơn đã thanh toán trước rồi mới chọn khách có ít nhất ba đơn.\n\n**Ví dụ** SELECT customer_id FROM orders WHERE status='PAID' GROUP BY customer_id HAVING COUNT(*) >= 3\n\n### Hỏi sâu thêm\n\n**Hai đơn đã trả và một đơn hủy có đạt?** Không, chỉ hai dòng vào nhóm.\n\n**Dùng COUNT(*) trực tiếp trong WHERE cùng cấp?** Không, kết quả tổng hợp chưa sẵn ở bước đó.\n\n**Lỗi dễ mắc** · Đếm tất cả đơn rồi mới xét trạng thái."
+      },
+      {
+        "id": "q-336",
+        "title": "Danh sách đơn gần nhất của một khách chạy chậm. Em chọn index nào và kiểm chứng ra sao?",
+        "drill": "### Luyện trả lời\n\nVới danh sách đơn mới của một khách, em thử B-tree bắt đầu bằng mã khách rồi tới thời điểm và ID. Em đo kế hoạch thực thi với dữ liệu đại diện.\n\n**Ví dụ** WHERE customer_id=42 ORDER BY created_at DESC,id DESC LIMIT 10 phù hợp với index (customer_id,created_at DESC,id DESC).\n\n### Hỏi sâu thêm\n\n**Tại sao thêm ID?** Để thứ tự ổn định khi trùng giờ.\n\n**Bảng nhỏ vẫn scan?** Đọc ít trang liên tiếp có thể rẻ hơn dùng index.\n\n**Lỗi dễ mắc** · Tạo index cho mọi cột mà quên chi phí ghi.",
+        "extra": "### Tình huống thực tế\n\nMàn hình chỉ cần 10 đơn. Khi hai đơn cùng thời điểm, ID giúp kết quả có thứ tự ổn định.\n\n```sql\nSELECT id, created_at\nFROM orders\nWHERE customer_id = 42\nORDER BY created_at DESC, id DESC\nLIMIT 10;\n```\n\nVới `CREATE INDEX orders_recent ON orders (customer_id, created_at DESC, id DESC)`, các mục của khách 42 nằm gần nhau theo đúng thứ tự cần đọc. Database có thể dừng sớm khi đã đủ 10 hàng phù hợp.\n\nEm chạy `EXPLAIN (ANALYZE, BUFFERS)` cho câu SELECT trên dữ liệu đại diện. Em xem còn bước Sort không, số trang đọc và thời gian thực tế. Index tốn dung lượng và làm tăng chi phí ghi.\n\n### Câu hỏi mở rộng\n\n**Vì sao bảng nhỏ vẫn dùng Sequential Scan?**\n\nĐọc vài trang liên tiếp có thể rẻ hơn đi qua index. Em cũng thử với khách có nhiều và ít đơn. Nếu màn hình chuyển sang lấy đơn mới nhất của toàn cửa hàng, thứ tự bắt đầu bằng mã khách không còn phù hợp cho việc đọc theo thời gian toàn bảng."
+      }
+    ]
+  },
+  {
+    "label": "Dữ liệu và ORM",
+    "questions": [
+      {
+        "id": "q-339",
+        "drill": "### Luyện trả lời\n\nAtomicity giữ các thay đổi cùng thành công hoặc cùng hủy. Consistency giữ ràng buộc hợp lệ. Isolation quy định cách giao dịch đồng thời quan sát nhau. Durability bảo vệ dữ liệu đã commit theo cam kết của DB.\n\n**Ví dụ** Tạo đơn và trừ kho trong cùng giao dịch, thêm CHECK (available >= 0) để bảo vệ số lượng.\n\n### Hỏi sâu thêm\n\n**ACID tự ngăn mọi lỗi bán vượt?** Cần câu lệnh và mức cô lập phù hợp.\n\n**Rollback có thu hồi email đã gửi?** Không, email nằm ngoài giao dịch DB.\n\n**Lỗi dễ mắc** · Nhầm tính nguyên tử với tính cô lập."
+      },
+      {
+        "id": "q-299",
+        "drill": "### Luyện trả lời\n\nJPA, nay là Jakarta Persistence, là đặc tả ánh xạ đối tượng với dữ liệu quan hệ. Hibernate là một implementation. Spring Data JPA cung cấp abstraction repository phía trên.\n\n**Ví dụ** EntityManager là API chuẩn, còn Session là API riêng của Hibernate.\n\n### Hỏi sâu thêm\n\n**Đổi provider có cần sửa mã?** Có thể nếu dùng extension hoặc phụ thuộc hành vi SQL riêng.\n\n**JpaRepository thuộc JPA không?** Nó thuộc Spring Data JPA.\n\n**Lỗi dễ mắc** · Gộp ba tầng thành một thư viện duy nhất."
+      },
+      {
+        "id": "q-308",
+        "drill": "### Luyện trả lời\n\nEAGER yêu cầu dữ liệu quan hệ được nạp sẵn theo hợp đồng. LAZY gợi ý trì hoãn đến lúc truy cập. Em chọn cách lấy theo từng màn hình và kiểm tra SQL.\n\n**Ví dụ** Trang danh sách chỉ cần mã đơn, trang chi tiết cần thêm lines. Truy vấn chi tiết có thể fetch join lines.\n\n### Hỏi sâu thêm\n\n**Đọc quan hệ chưa nạp khi session đóng?** Hibernate có thể ném LazyInitializationException.\n\n**EAGER luôn dùng join?** Provider có thể phát truy vấn phụ.\n\n**Lỗi dễ mắc** · Bật EAGER toàn bộ để chữa lỗi tải lười."
+      },
+      {
+        "id": "q-309",
+        "title": "Vì sao lấy 20 đơn rồi hiển thị tên khách có thể chạy tới 21 câu SQL?",
+        "drill": "### Luyện trả lời\n\nN+1 xảy ra khi một truy vấn lấy danh sách rồi mỗi bản ghi kích hoạt thêm truy vấn quan hệ. Em quan sát SQL khi tăng kích thước trang rồi chọn fetch join hoặc DTO projection.\n\n**Ví dụ** 20 đơn của 20 khách riêng biệt có thể tạo 21 truy vấn khi mapper đọc tên từng khách.\n\n### Hỏi sâu thêm\n\n**Nếu chung một khách?** Persistence context có thể tái sử dụng entity.\n\n**Phân trang kèm collection fetch join?** Có nguy cơ nhân dòng hoặc phân trang trong bộ nhớ, cân nhắc lấy ID trước.\n\n**Lỗi dễ mắc** · Chỉ đo với một đơn mẫu.",
+        "extra": "### Tình huống thực tế\n\nGiả sử 20 đơn thuộc 20 khách khác nhau, quan hệ `customer` được tải lười, persistence context còn mở và chưa có cache hay batch fetching. Khi mapper gọi `order.getCustomer().getName()` trong vòng lặp, em có thể thấy 1 truy vấn đơn và 20 truy vấn khách chỉ khác tham số ID.\n\nNếu cần cả entity đơn và khách, em có thể dùng JPQL sau cho quan hệ nhiều-một.\n\n```sql\nselect o from PurchaseOrder o\nleft join fetch o.customer\nwhere o.shop.id = :shopId\n```\n\nNếu chỉ cần mã đơn và tên khách, em chọn DTO projection lấy đúng hai trường. Em đo lại số câu SQL khi tăng từ 1 lên 20 đơn và so sánh kết quả trả về.\n\n### Câu hỏi mở rộng\n\n**Nếu 20 đơn đều của một khách thì sao?**\n\nTrong cùng persistence context, sau lần nạp đầu tiên Hibernate có thể dùng lại cùng entity khách. Vì thế bộ dữ liệu thử chỉ có một khách dễ che mất N+1. Chuyển mọi quan hệ sang `EAGER` cũng không đảm bảo một câu SQL duy nhất."
+      },
+      {
+        "id": "q-211",
+        "drill": "### Luyện trả lời\n\nGET đọc tài nguyên, POST yêu cầu xử lý như tạo đơn, PUT đặt trạng thái mong muốn của tài nguyên tại URI, PATCH sửa một phần và DELETE yêu cầu xóa liên kết tài nguyên đó.\n\n**Ví dụ** POST /orders tạo đơn. PATCH /orders/8 cập nhật ghi chú theo hợp đồng API.\n\n### Hỏi sâu thêm\n\n**DELETE lần hai trả 404 có mất idempotency?** Không, trạng thái cuối vẫn giống nhau.\n\n**PATCH luôn idempotent?** Gán giá trị cố định có thể, cộng thêm một thì không.\n\n**Lỗi dễ mắc** · Dùng GET để thực hiện hủy đơn."
+      }
+    ]
+  },
+  {
+    "label": "Quyền truy cập và dự án CoVie",
+    "questions": [
+      {
+        "id": "q-232",
+        "drill": "### Luyện trả lời\n\nXác thực cho biết người gọi là ai. Phân quyền quyết định họ có được thao tác trên tài nguyên cụ thể không. Backend phải kiểm tra cả hai.\n\n**Ví dụ** A đăng nhập thành công nhưng chỉ được đọc đơn có chủ sở hữu là A nếu không có quyền đặc biệt.\n\n### Hỏi sâu thêm\n\n**Tin userId trong request được không?** Dùng danh tính từ ngữ cảnh đã xác thực để kiểm tra.\n\n**Có vai trò CUSTOMER là đủ?** Cần kiểm tra cả quyền trên đơn được yêu cầu.\n\n**Lỗi dễ mắc** · Chỉ ẩn nút trên giao diện."
+      },
+      {
+        "id": "q-215",
+        "title": "API đơn hàng nên trả 400, 401 hay 403 khi request bị từ chối?",
+        "drill": "### Luyện trả lời\n\n400 thường dùng khi request sai định dạng. 401 yêu cầu thông tin xác thực hợp lệ. 403 là server hiểu request nhưng từ chối cấp quyền thao tác.\n\n**Ví dụ** Giữ token hợp lệ và gửi JSON hỏng để kiểm tra 400. Đổi sang token hết hạn với JSON đúng để kiểm tra 401.\n\n### Hỏi sâu thêm\n\n**401 cần header gì?** WWW-Authenticate với challenge phù hợp.\n\n**Có thể dùng 404 cho tài nguyên bị cấm?** Có khi cần tránh tiết lộ sự tồn tại.\n\n**Lỗi dễ mắc** · Tự động refresh token với mọi lỗi 403.",
+        "extra": "### Tình huống thực tế\n\nGiả sử API yêu cầu Bearer token. Thử thay đổi một yếu tố mỗi lần để biết mình đang kiểm tra điều gì.\n\n- **400 Bad Request** — Người mua có token hợp lệ nhưng gửi JSON thiếu dấu đóng ngoặc. Sửa nội dung rồi gửi lại.\n- **401 Unauthorized** — JSON hợp lệ nhưng token đã hết hạn. Server gửi kèm `WWW-Authenticate` với thông tin xác thực cần dùng. Client có thể lấy token mới.\n- **403 Forbidden** — Người mua đã đăng nhập nhưng gọi thao tác chỉ dành cho quản trị viên. Làm mới token với cùng quyền không giải quyết được lỗi.\n\nNếu cả token và JSON đều sai, bộ lọc xác thực có thể từ chối request trước khi controller đọc JSON.\n\n### Câu hỏi mở rộng\n\n**Khách A đoán được ID đơn của khách B thì sao?**\n\nEm kiểm tra quyền trên chính đơn hàng, chẳng hạn truy vấn theo cả ID đơn và ID người dùng lấy từ phiên xác thực. Có thể trả 404 để tránh tiết lộ sự tồn tại của đơn. Em kiểm thử cả trường hợp A đọc được đơn của mình và bị từ chối khi đổi ID."
+      },
+      {
+        "id": "q-001",
+        "drill": "### Luyện trả lời\n\nEm định hướng Java Backend. CoVie hỗ trợ mua bán trong khu dân cư, nơi bài đăng dễ trôi và người mua khó biết hàng còn ở điểm bán nào. Em sẽ minh họa bằng một luồng đặt hàng cụ thể.\n\n**Ví dụ** Người mua thấy cùng mặt hàng ở hai điểm bán. Hệ thống cần xác định đúng điểm bán trước khi kiểm tra tồn.\n\n### Hỏi sâu thêm\n\n**Em trực tiếp làm gì?** Chọn một thay đổi thật và chỉ ra code, test hoặc quyết định mình phụ trách.\n\n**Đo hiệu quả thế nào?** Nêu chỉ số có thể đo như tỷ lệ đơn lỗi do hết hàng, chỉ báo con số nếu có dữ liệu.\n\n**Lỗi dễ mắc** · Kể toàn bộ thành quả đội như phần việc cá nhân."
+      },
+      {
+        "id": "q-003",
+        "drill": "### Luyện trả lời\n\nCoVie dùng Next.js cho giao diện, Spring Boot cho nghiệp vụ và PostgreSQL cho dữ liệu giao dịch. Các module backend chạy chung để đơn và tồn kho có thể cập nhật cùng giao dịch.\n\n**Ví dụ** Khi xác nhận, Checkout phối hợp Orders và Inventory, ghi sự kiện outbox cùng thay đổi nghiệp vụ.\n\n### Hỏi sâu thêm\n\n**Redis có quyết định đơn đã tạo không?** Đối chiếu trạng thái bền vững trong PostgreSQL.\n\n**Đánh đổi của việc triển khai chung?** Dễ phối hợp giao dịch nhưng các module cùng vòng phát hành.\n\n**Lỗi dễ mắc** · Chỉ đọc danh sách công nghệ mà bỏ qua lý do chọn."
+      },
+      {
+        "id": "q-014",
+        "drill": "### Luyện trả lời\n\nSau đăng nhập, người mua chọn điểm bán và sản phẩm. Preview tính giá và kiểm tra điều kiện. Khi xác nhận, backend kiểm tra lại, giữ hàng, tạo đơn và ghi outbox trong giao dịch.\n\n**Ví dụ** Preview còn một món nhưng trước lúc xác nhận khách khác đã mua. Backend cần từ chối hoặc yêu cầu cập nhật lại.\n\n### Hỏi sâu thêm\n\n**Vì sao không tin giá client?** Giá có thể cũ hoặc bị sửa.\n\n**Tạo đơn xong đã giao hàng chưa?** Đơn mới chờ người bán xác nhận, chưa chứng minh đã thanh toán hay giao.\n\n**Lỗi dễ mắc** · Xem preview như cam kết giữ hàng vĩnh viễn."
+      }
+    ]
+  },
+  {
+    "label": "Giá trị và kiểu dữ liệu",
+    "questions": [
+      {
+        "id": "q-049",
+        "drill": "### Luyện trả lời\n\nBoxing bọc giá trị nguyên thủy thành đối tượng. Unboxing lấy lại giá trị. Em chú ý null khi dùng số từ Map hoặc cột cho phép thiếu.\n\n**Ví dụ** int n = counts.get(\"B\") có thể ném NullPointerException nếu khóa vắng.\n\n### Hỏi sâu thêm\n\n**getOrDefault luôn an toàn?** Nếu khóa tồn tại với giá trị null thì vẫn có thể nhận null.\n\n**So hai Integer bằng gì?** Objects.equals khi cần xử lý null.\n\n**Lỗi dễ mắc** · Tin rằng == đúng cho mọi Integer vì thử số nhỏ thấy đúng."
+      },
+      {
+        "id": "q-088",
+        "drill": "### Luyện trả lời\n\nString phù hợp giá trị ổn định. StringBuilder dùng bộ đệm sửa được trong một luồng. StringBuffer đồng bộ từng phương thức khi cần chia sẻ.\n\n**Ví dụ** Em dùng một StringBuilder cục bộ để nối các dòng CSV rồi gọi toString một lần.\n\n### Hỏi sâu thêm\n\n**Nối hai chuỗi cố định cần builder không?** Dùng + cho dễ đọc.\n\n**StringBuffer có bảo vệ cả chuỗi kiểm tra rồi thêm?** Nhiều lời gọi vẫn cần phối hợp.\n\n**Lỗi dễ mắc** · Chia sẻ builder qua field của singleton service."
+      },
+      {
+        "id": "q-089",
+        "drill": "### Luyện trả lời\n\nString pool tái sử dụng biểu diễn chuẩn của literal và biểu thức hằng chuỗi. new String tạo đối tượng riêng, intern trả tham chiếu chuẩn theo nội dung.\n\n**Ví dụ** (\"A\" + \"B\") == \"AB\" là true vì biểu thức hằng được gộp khi biên dịch.\n\n### Hỏi sâu thêm\n\n**Ghép với biến đọc từ HTTP thì sao?** Không dựa vào cùng tham chiếu.\n\n**new String(\"A\").intern() == \"A\"?** Đúng vì cùng biểu diễn chuẩn.\n\n**Lỗi dễ mắc** · Dùng intern như điều kiện bắt buộc trước khi so chuỗi."
+      },
+      {
+        "id": "q-099",
+        "drill": "### Luyện trả lời\n\nRecord khai báo dữ liệu theo các component. Java sinh constructor chuẩn, accessor, equals, hashCode và toString nếu mình không tự định nghĩa. Em dùng cho DTO giá trị.\n\n**Ví dụ** record Line(String sku, int qty) {} cho phép đọc qty() và so hai dòng theo dữ liệu.\n\n### Hỏi sâu thêm\n\n**Danh sách bên trong có bất biến không?** Có thể cần List.copyOf và phần tử bất biến.\n\n**Kiểm tra qty ở đâu?** Trong compact constructor.\n\n**Lỗi dễ mắc** · Đưa trường nhạy cảm vào record rồi ghi nguyên toString vào log."
+      },
+      {
+        "id": "q-106",
+        "drill": "### Luyện trả lời\n\ndouble biểu diễn nhị phân nên một số thập phân không lưu chính xác. Em dùng BigDecimal từ chuỗi và thống nhất quy tắc làm tròn theo đơn vị tiền.\n\n**Ví dụ** new BigDecimal(\"0.10\").add(new BigDecimal(\"0.20\")) cho 0.30.\n\n### Hỏi sâu thêm\n\n**1.0 và 1.00 bằng nhau?** compareTo trả 0 nhưng equals còn xét scale.\n\n**Chia 1 cho 3?** Chỉ rõ độ chính xác và RoundingMode khi cần làm tròn.\n\n**Lỗi dễ mắc** · Khởi tạo từ double đã có sai số."
+      }
+    ]
+  },
+  {
+    "label": "Cấu trúc dữ liệu",
+    "questions": [
+      {
+        "id": "q-110",
+        "drill": "### Luyện trả lời\n\nArrayList có mảng bên trong và số phần tử thực. Khi hết chỗ, nó có thể cấp mảng lớn hơn rồi sao chép. Thêm cuối có chi phí trung bình phân bổ O(1).\n\n**Ví dụ** new ArrayList&lt;>(100) chuẩn bị sức chứa cho 100 phần tử nhưng size ban đầu là 0.\n\n### Hỏi sâu thêm\n\n**Gọi get(0) ngay được chưa?** Chưa, chưa có phần tử.\n\n**Xóa đầu tốn gì?** Các phần tử sau phải dịch lại.\n\n**Lỗi dễ mắc** · Phụ thuộc vào hệ số tăng dung lượng của một phiên bản JDK."
+      },
+      {
+        "id": "q-116",
+        "drill": "### Luyện trả lời\n\nHashSet trong JDK dùng HashMap bên dưới với phần tử làm khóa. add trả về liệu tập có thay đổi. Sự duy nhất phụ thuộc equals và hashCode.\n\n**Ví dụ** Thêm hai lần chuỗi A lần lượt cho true và false, size vẫn là 1.\n\n### Hỏi sâu thêm\n\n**Có giữ thứ tự thêm?** Dùng LinkedHashSet nếu cần.\n\n**Khóa đổi trường định danh?** contains có thể không còn tìm đúng.\n\n**Lỗi dễ mắc** · Thêm hai Product khác instance và mong tự loại trùng theo SKU khi chưa định nghĩa equality."
+      },
+      {
+        "id": "q-120",
+        "drill": "### Luyện trả lời\n\nIterator fail-fast phát hiện một số thay đổi cấu trúc ngoài dự kiến và có thể ném ConcurrentModificationException. Điều này có thể xảy ra ngay trong một luồng.\n\n**Ví dụ** Thay vì remove trên ArrayList giữa vòng for-each, dùng items.removeIf(Item::expired).\n\n### Hỏi sâu thêm\n\n**Iterator.remove dùng được khi nào?** Sau next nếu iterator hỗ trợ xóa và chưa xóa phần tử đó.\n\n**Không ném lỗi có chắc an toàn?** Cơ chế phát hiện chỉ là best effort.\n\n**Lỗi dễ mắc** · Dùng exception này làm cơ chế đồng bộ."
+      },
+      {
+        "id": "q-123",
+        "drill": "### Luyện trả lời\n\nGenerics giúp compiler kiểm tra kiểu dữ liệu và diễn đạt quan hệ giữa đầu vào với đầu ra. Em dùng `List<Order>` để tránh ép kiểu thủ công khi đọc.\n\n**Ví dụ** List&lt;String> từ chối add(42) ngay lúc biên dịch.\n\n### Hỏi sâu thêm\n\n**`List<Integer>` có là `List<Number>`?** Không, nếu cho phép thì có thể chèn Double sai kiểu.\n\n**Dùng int làm type argument?** Cần kiểu tham chiếu như Integer.\n\n**Lỗi dễ mắc** · Trộn raw List làm mất kiểm tra kiểu."
+      },
+      {
+        "id": "q-125",
+        "drill": "### Luyện trả lời\n\nEm dùng extends khi đọc phần tử như T và super khi cần ghi T. Giới hạn này giúp hàm sao chép nhận nguồn hẹp hơn và đích rộng hơn.\n\n**Ví dụ** Collections.copy nhận nguồn List&lt;Integer> và đích List&lt;Number> đã có đủ số phần tử.\n\n### Hỏi sâu thêm\n\n**Thêm Integer vào List<?** extends Number>? Không an toàn vì danh sách thật có thể chứa Double.\n\n**Đọc List<?** super Integer> thành Integer? Chỉ chắc chắn lấy được Object.\n\n**Lỗi dễ mắc** · Tưởng capacity của đích đủ là có thể gọi Collections.copy."
+      }
+    ]
+  },
+  {
+    "label": "Stream và Optional",
+    "questions": [
+      {
+        "id": "q-139",
+        "drill": "### Luyện trả lời\n\nCác bước trung gian của Stream mô tả công việc, bước cuối mới kích hoạt việc xử lý cần thiết. Short-circuit cho phép kết thúc khi đã đủ kết quả.\n\n**Ví dụ** Stream.of(1,2,3).filter(n -> n > 1).findFirst() trả 2 mà không cần xét 3 khi chạy tuần tự.\n\n### Hỏi sâu thêm\n\n**filter không có terminal operation?** Predicate chưa cần chạy.\n\n**Dùng peek để bắt buộc ghi log từng phần tử?** Pipeline có thể bỏ qua bước không ảnh hưởng kết quả.\n\n**Lỗi dễ mắc** · Đặt thao tác ghi DB trong bước trung gian."
+      },
+      {
+        "id": "q-136",
+        "drill": "### Luyện trả lời\n\nreduce gộp dãy thành một kết quả. Giá trị khởi đầu phải trung hòa, phép gộp phải kết hợp được để có thể chia nhỏ mà vẫn đúng.\n\n**Ví dụ** Stream.of(2,3,4).reduce(0,Integer::sum) trả 9.\n\n### Hỏi sâu thêm\n\n**Stream rỗng và không có identity?** Phiên bản hai ngôi trả Optional.empty().\n\n**Dùng phép trừ cho parallel reduce?** Không vì đổi cách nhóm sẽ đổi kết quả.\n\n**Lỗi dễ mắc** · Dùng identity 1 cho phép cộng."
+      },
+      {
+        "id": "q-143",
+        "drill": "### Luyện trả lời\n\nOptional diễn đạt kết quả có thể vắng. Em dùng ở kiểu trả về để người gọi chủ động xử lý trường hợp không tìm thấy.\n\n**Ví dụ** repo.findById(id).orElseThrow(OrderNotFound::new) biến kết quả thiếu thành lỗi nghiệp vụ nếu exception có constructor phù hợp.\n\n### Hỏi sâu thêm\n\n**map khi rỗng?** Không gọi mapper và trả Optional rỗng.\n\n**Nguồn có thể null?** Dùng ofNullable thay cho of.\n\n**Lỗi dễ mắc** · Trả null từ phương thức đã khai báo Optional."
+      },
+      {
+        "id": "q-144",
+        "drill": "### Luyện trả lời\n\norElse nhận một giá trị đã được tính khi gọi hàm. orElseGet nhận supplier và chỉ chạy supplier nếu Optional rỗng. Em chọn theo chi phí và tác dụng phụ.\n\n**Ví dụ** Với Optional.of(\"A\"), orElse(load()) vẫn gọi load còn orElseGet(this::load) bỏ qua load.\n\n### Hỏi sâu thêm\n\n**Giá trị mặc định là hằng?** orElse thường rõ hơn.\n\n**Kiểm chứng thế nào?** Dùng bộ đếm hoặc mock xác nhận số lần gọi khi có và thiếu dữ liệu.\n\n**Lỗi dễ mắc** · Dùng orElse(createOrder()) khiến tạo đơn dù đã tìm thấy."
+      },
+      {
+        "id": "q-148",
+        "drill": "### Luyện trả lời\n\nEm nhóm theo khóa danh mục rồi chọn collector con cho phép tính cần thiết. Để tính tổng số lượng tồn, em cộng trường quantity của từng sản phẩm trong nhóm.\n\n**Ví dụ** `products.stream().collect(Collectors.groupingBy(Product::category, Collectors.summingLong(Product::quantity)))`. Hai sản phẩm nhóm A có số lượng 2 và 5 cho tổng 7.\n\n### Hỏi sâu thêm\n\n**Cần đếm số sản phẩm?** Dùng counting(), kết quả nhóm A là 2.\n\n**Danh mục null?** Xác định nhóm thay thế hoặc lọc trước khi groupingBy.\n\n**Lỗi dễ mắc** · Mặc định map kết quả luôn theo thứ tự đầu vào."
+      }
+    ]
+  },
+  {
+    "label": "Bộ nhớ và đa luồng",
+    "questions": [
+      {
+        "id": "q-156",
+        "drill": "### Luyện trả lời\n\nMỗi luồng có stack chứa các frame của lời gọi hàm. Heap là vùng dùng chung chứa đối tượng theo mô hình JVM. Biến tham chiếu trong frame có thể trỏ tới đối tượng trên heap.\n\n**Ví dụ** Hai luồng có hai biến local nhưng cùng trỏ tới một ArrayList nên vẫn có thể tranh chấp.\n\n### Hỏi sâu thêm\n\n**Hàm trả về thì object mất ngay?** Có thể còn tham chiếu từ nơi khác.\n\n**Đệ quy quá sâu?** Có thể gây StackOverflowError.\n\n**Lỗi dễ mắc** · Suy ra mọi dữ liệu truy cập qua biến local đều riêng tư."
+      },
+      {
+        "id": "q-158",
+        "drill": "### Luyện trả lời\n\nGC thu hồi bộ nhớ của đối tượng không còn reachable theo quy tắc của JVM. Nó không biết ứng dụng còn cần một phần tử trong cache hay không.\n\n**Ví dụ** Hai đối tượng trỏ lẫn nhau nhưng không còn đường tham chiếu mạnh từ GC roots vẫn có thể được thu hồi.\n\n### Hỏi sâu thêm\n\n**Gán null có giải phóng ngay?** Không quyết định thời điểm GC.\n\n**System.gc có đảm bảo thu hồi?** Đó là yêu cầu gợi ý.\n\n**Lỗi dễ mắc** · Đợi GC thay cho đóng tệp."
+      },
+      {
+        "id": "q-159",
+        "drill": "### Luyện trả lời\n\nJava vẫn có thể rò rỉ bộ nhớ khi chương trình giữ tham chiếu tới dữ liệu không còn cần. Em theo dõi lượng bộ nhớ còn sống sau GC qua nhiều chu kỳ tải tương tự.\n\n**Ví dụ** Một map static ghi mọi request theo ID mà không xóa sẽ tăng theo số request.\n\n### Hỏi sâu thêm\n\n**Xác định ai đang giữ?** Xem retained size và đường tới GC roots trong heap dump được bảo vệ.\n\n**Sửa cache ra sao?** Giới hạn kích thước, thời gian sống và theo dõi eviction.\n\n**Lỗi dễ mắc** · Kết luận leak chỉ từ một lần heap tăng."
+      },
+      {
+        "id": "q-174",
+        "drill": "### Luyện trả lời\n\nsynchronized bảo vệ vùng dùng chung bằng monitor. Các luồng sử dụng cùng monitor được loại trừ lẫn nhau và thấy thay đổi sau lần nhả rồi lấy khóa đó.\n\n**Ví dụ** synchronized (lock) { count++; } bảo vệ thao tác đọc, cộng và ghi nếu mọi nơi dùng cùng lock.\n\n### Hỏi sâu thêm\n\n**Hàm instance khóa gì?** Đối tượng this.\n\n**Hàm static synchronized khóa gì?** Đối tượng Class tương ứng.\n\n**Lỗi dễ mắc** · Tạo lock mới trong từng lần gọi."
+      },
+      {
+        "id": "q-175",
+        "title": "Hai khách cùng mua sản phẩm cuối. Race condition xảy ra ở đâu?",
+        "drill": "### Luyện trả lời\n\nRace condition xuất hiện khi tính đúng phụ thuộc vào thứ tự chạy. Hai khách cùng đọc tồn 1 rồi cùng ghi 0 có thể tạo hai đơn. Em kiểm tra và trừ kho trong cùng lệnh có điều kiện.\n\n**Ví dụ** UPDATE stock SET qty=qty-1 WHERE sku='A' AND qty>0. Chỉ tạo đơn trong giao dịch nếu cập nhật đúng một dòng.\n\n### Hỏi sâu thêm\n\n**Cả hai đơn đều ghi tồn bằng 0 thì phát hiện sao?** Đếm số đơn và đối chiếu lượng đã giữ.\n\n**Khóa Java đủ cho hai máy chủ?** Hai JVM không chia sẻ cùng monitor.\n\n**Lỗi dễ mắc** · Chỉ kiểm tra tồn cuối không âm.",
+        "extra": "### Tình huống thực tế\n\nA đọc 1. B cũng đọc 1. Cả hai đều tính 1 − 1 và cùng ghi 0. Chỉ kiểm tra tồn kho không âm sẽ bỏ sót lỗi bán quá số lượng.\n\nVới PostgreSQL ở Read Committed, mỗi khách mua một món và SKU là duy nhất, em dùng câu lệnh sau.\n\n```sql\nUPDATE inventory\nSET available = available - 1\nWHERE sku = 'P01' AND available >= 1;\n```\n\nRequest cập nhật được một dòng mới được tạo đơn trong cùng giao dịch. Khi A commit, B chờ khóa xong sẽ kiểm tra lại điều kiện và cập nhật 0 dòng. Nếu tạo đơn thất bại, giao dịch phải rollback cả lần trừ kho.\n\n### Câu hỏi mở rộng\n\n**Dùng `synchronized` trên service có đủ không?**\n\nKhóa trên một object chỉ phối hợp những luồng cùng dùng khóa đó. Hai instance ứng dụng có thể dùng hai khóa khác nhau. Em đặt ràng buộc ở nơi cả hai cùng ghi và kiểm tra cả số đơn đã commit lẫn tồn kho."
+      }
+    ]
+  },
+  {
+    "label": "Cấu hình Spring",
+    "questions": [
+      {
+        "id": "q-198",
+        "drill": "### Luyện trả lời\n\nSingleton của Spring dùng chung một instance cho mỗi định nghĩa bean trong container. Prototype yêu cầu instance mới mỗi lần xin bean. Em giữ service dùng chung không chứa trạng thái từng request.\n\n**Ví dụ** Hai request cùng ghi field currentUser của một singleton có thể đọc nhầm người dùng.\n\n### Hỏi sâu thêm\n\n**Inject prototype vào singleton tạo mới mỗi lần gọi hàm?** Dependency thường chỉ được giải quyết khi tạo singleton.\n\n**Muốn lấy instance mới theo nhu cầu?** Dùng ObjectProvider.getObject().\n\n**Lỗi dễ mắc** · Nhầm singleton scope với thread-safe."
+      },
+      {
+        "id": "q-201",
+        "drill": "### Luyện trả lời\n\nComponent phù hợp khi em kiểm soát mã lớp và muốn quét tự động. Bean đặt trên phương thức tạo đối tượng, hữu ích cho thư viện ngoài hoặc quy trình tạo tùy chỉnh.\n\n**Ví dụ** @Bean Clock clock() { return Clock.systemUTC(); } cung cấp nguồn thời gian cho service.\n\n### Hỏi sâu thêm\n\n**Bean nhận dependency thế nào?** Khai báo tham số phương thức để Spring cung cấp.\n\n**Có thể tạo hai Clock không?** Có thể đặt tên riêng và chọn bằng qualifier.\n\n**Lỗi dễ mắc** · Đăng ký cùng một lớp bằng cả scan và factory ngoài ý muốn."
+      },
+      {
+        "id": "q-203",
+        "drill": "### Luyện trả lời\n\nPrimary chọn ứng viên mặc định khi cần một bean. Qualifier thu hẹp nhóm ứng viên theo chỉ định tại điểm inject. Em dùng qualifier khi lựa chọn có ý nghĩa nghiệp vụ.\n\n**Ví dụ** Hai PaymentGateway cho thẻ và ví. Hàm chỉ xử lý ví nhận tham số có @Qualifier(\"wallet\").\n\n### Hỏi sâu thêm\n\n**Bean thẻ là Primary thì sao?** Nếu qualifier chỉ khớp ví, bean thẻ bị loại.\n\n**Inject danh sách gateway thì Primary loại các bean khác?** Không, danh sách có thể nhận mọi ứng viên phù hợp.\n\n**Lỗi dễ mắc** · Dùng Primary để che việc chọn sai nhà cung cấp."
+      },
+      {
+        "id": "q-204",
+        "drill": "### Luyện trả lời\n\nPhụ thuộc vòng xuất hiện khi A cần B để tạo và B lại cần A. Với constructor injection trực tiếp, container không có điểm bắt đầu. Em xem lại trách nhiệm hai lớp.\n\n**Ví dụ** OrderService gọi StockService rồi StockService gọi lại OrderService. Tách Checkout điều phối cả hai.\n\n### Hỏi sâu thêm\n\n**Chỉ đổi sang field injection có giải quyết thiết kế?** Quan hệ vòng vẫn còn.\n\n**Khi nào dùng sự kiện?** Khi tác vụ có thể tách rời và có quy tắc xử lý thất bại.\n\n**Lỗi dễ mắc** · Tự động thêm Lazy trước khi hiểu luồng nghiệp vụ."
+      },
+      {
+        "id": "q-205",
+        "drill": "### Luyện trả lời\n\nBoot cung cấp cấu hình theo điều kiện như thư viện có mặt, thuộc tính và bean hiện có. Em kiểm tra điều kiện khớp trước khi tự khai báo cấu hình thay thế.\n\n**Ví dụ** Một auto-configuration dùng ConditionalOnMissingBean có thể lùi lại khi ứng dụng cung cấp bean tương ứng.\n\n### Hỏi sâu thêm\n\n**Xem lý do không kích hoạt ở đâu?** Báo cáo điều kiện khi chạy với --debug.\n\n**Thêm starter có đảm bảo kết nối DB?** Vẫn cần driver và thông tin kết nối thích hợp.\n\n**Lỗi dễ mắc** · Nhầm auto-configuration với việc quét các lớp ứng dụng."
+      }
+    ]
+  },
+  {
+    "label": "Xử lý request",
+    "questions": [
+      {
+        "id": "q-218",
+        "drill": "### Luyện trả lời\n\nController thường dùng cho MVC trả view. RestController kết hợp Controller với ResponseBody để giá trị trả về được ghi vào HTTP body qua bộ chuyển đổi phù hợp.\n\n**Ví dụ** Một hàm trả String \"orders\" có thể là tên view trong Controller nhưng là nội dung văn bản trong RestController.\n\n### Hỏi sâu thêm\n\n**RestController luôn trả JSON?** Còn phụ thuộc kiểu dữ liệu, media type và converter.\n\n**Trả mã 201 kèm Location?** Dùng ResponseEntity.created(uri).body(dto).\n\n**Lỗi dễ mắc** · Trả trực tiếp entity có quan hệ chưa nạp."
+      },
+      {
+        "id": "q-219",
+        "drill": "### Luyện trả lời\n\nPathVariable lấy phần định danh trên đường dẫn. RequestParam lấy tham số như bộ lọc hoặc trang. Em chọn cách phản ánh tài nguyên mà client đang truy cập.\n\n**Ví dụ** GET /shops/7/orders?status=PAID dùng 7 làm shopId và PAID làm bộ lọc.\n\n### Hỏi sâu thêm\n\n**Bỏ status có được không?** Khai báo optional hoặc giá trị mặc định nếu cho phép.\n\n**shopId yêu cầu long nhưng truyền abc?** MVC thường trả 400 khi chuyển kiểu thất bại.\n\n**Lỗi dễ mắc** · Xem ID trên đường dẫn là bằng chứng người gọi có quyền."
+      },
+      {
+        "id": "q-221",
+        "drill": "### Luyện trả lời\n\nValid kích hoạt kiểm tra dữ liệu và có thể cascade vào đối tượng con. Validated của Spring hỗ trợ chọn nhóm validation và có vai trò trong cấu hình kiểm tra phương thức.\n\n**Ví dụ** Với @Valid @RequestBody CreateOrder, trường qty có @Positive sẽ từ chối 0.\n\n### Hỏi sâu thêm\n\n**Integer null có bị Positive chặn?** Thêm NotNull nếu bắt buộc.\n\n**Validate danh sách dòng hàng?** Khai báo cascade cho phần tử và ràng buộc kích thước nếu cần.\n\n**Lỗi dễ mắc** · Dùng validation DTO để khẳng định kho vẫn còn hàng."
+      },
+      {
+        "id": "q-222",
+        "drill": "### Luyện trả lời\n\nControllerAdvice gom xử lý chung cho nhiều controller. ExceptionHandler khai báo cách chuyển một loại lỗi thành phản hồi. Em dùng RestControllerAdvice cho API trả body.\n\n**Ví dụ** OrderNotFound được ánh xạ thành 404 với mã ORDER_NOT_FOUND và mã truy vết.\n\n### Hỏi sâu thêm\n\n**Lỗi ngoài MVC có đi qua đây không?** Lỗi trong filter có thể cần cơ chế xử lý riêng.\n\n**Lỗi bất ngờ trả gì?** 500 với thông báo an toàn, ghi chi tiết ở log nội bộ.\n\n**Lỗi dễ mắc** · Trả nguyên stack trace cho client."
+      },
+      {
+        "id": "q-224",
+        "drill": "### Luyện trả lời\n\nOffset bỏ qua một số dòng để tới trang cần lấy. Cursor tiếp tục sau khóa cuối đã thấy. Em chọn cursor cho danh sách dài thường xuyên thêm đơn mới.\n\n**Ví dụ** Với thứ tự created_at DESC,id DESC, PostgreSQL có thể lọc (created_at,id) &lt; (:time,:id) cho trang kế tiếp khi hai cột không null.\n\n### Hỏi sâu thêm\n\n**Sao cần ID?** Nhiều đơn có cùng thời điểm.\n\n**Có nhảy thẳng tới trang 50?** Offset thuận tiện hơn khi cần nhảy trang.\n\n**Lỗi dễ mắc** · Đổi bộ lọc nhưng tái dùng cursor của truy vấn cũ."
+      }
+    ]
+  },
+  {
+    "label": "Ghi dữ liệu an toàn",
+    "questions": [
+      {
+        "id": "q-303",
+        "drill": "### Luyện trả lời\n\nEntity mới chưa thuộc persistence context. Sau persist hoặc find nó có thể ở trạng thái managed. Khi tách khỏi context là detached. remove đánh dấu entity managed để xóa.\n\n**Ví dụ** Sau em.clear(), thay đổi tên trên đối tượng cũ không tự được đồng bộ xuống DB.\n\n### Hỏi sâu thêm\n\n**merge trả gì?** Instance managed nhận dữ liệu được sao chép, cần dùng giá trị trả về.\n\n**remove có chạy DELETE ngay?** SQL có thể đợi tới flush.\n\n**Lỗi dễ mắc** · Tiếp tục sửa đối tượng detached sau merge."
+      },
+      {
+        "id": "q-305",
+        "drill": "### Luyện trả lời\n\nHibernate theo dõi thay đổi của entity managed. Khi flush trong giao dịch ghi, nó có thể tạo UPDATE cho dữ liệu đã đổi mà không cần gọi save từng lần.\n\n**Ví dụ** Trong transaction, tải Order bằng find rồi gọi order.rename(\"A\"). Kiểm tra SQL và đọc lại sau commit.\n\n### Hỏi sâu thêm\n\n**Sửa DTO có tự ghi không?** Không, DTO không được quản lý như entity.\n\n**Không thấy UPDATE ngay sau setter?** Đồng bộ thường xảy ra khi flush.\n\n**Lỗi dễ mắc** · Thử trên entity đã tách rồi kết luận dirty checking hỏng."
+      },
+      {
+        "id": "q-307",
+        "drill": "### Luyện trả lời\n\nFlush đồng bộ thay đổi đang chờ với DB trong giao dịch. Commit hoàn tất giao dịch. Em có thể flush để phát hiện sớm một số lỗi mà vẫn còn quyền rollback.\n\n**Ví dụ** Lưu hai dòng cùng khóa duy nhất rồi flush có thể báo lỗi trước khi thoát service nếu constraint kiểm tra ngay.\n\n### Hỏi sâu thêm\n\n**Flush thành công có chắc commit thành công?** Vẫn có thể gặp lỗi lúc commit.\n\n**Giao dịch khác thấy ngay ở Read Committed?** Chưa thấy thay đổi chưa commit.\n\n**Lỗi dễ mắc** · Dùng saveAndFlush như một lệnh commit."
+      },
+      {
+        "id": "q-356",
+        "drill": "### Luyện trả lời\n\nOptimistic locking thường kiểm tra phiên bản khi ghi và xử lý xung đột. Pessimistic locking lấy khóa trước khi thay đổi và có thể khiến giao dịch khác chờ. Em chọn theo mức tranh chấp và chi phí thử lại.\n\n**Ví dụ** Hai người sửa đơn phiên bản 5. Lần ghi đầu tăng lên 6, lần ghi theo phiên bản 5 còn lại bị từ chối.\n\n### Hỏi sâu thêm\n\n**Tự retry mọi xung đột?** Phải đọc lại và xét ý định người dùng.\n\n**Khóa bi quan có rủi ro gì?** Chờ khóa và deadlock, nên giữ giao dịch ngắn.\n\n**Lỗi dễ mắc** · Giữ khóa trong lúc chờ người dùng xác nhận."
+      },
+      {
+        "id": "q-410",
+        "drill": "### Luyện trả lời\n\nIdempotency bảo đảm retry cùng một thao tác không tạo thêm hiệu ứng nghiệp vụ. Em gắn khóa với người gọi và thao tác, bảo vệ bằng unique constraint và lưu kết quả cùng giao dịch.\n\n**Ví dụ** Đơn 81 đã commit nhưng mất response. Retry cùng khóa và nội dung phải nhận lại kết quả tương ứng với đơn 81.\n\n### Hỏi sâu thêm\n\n**Cùng khóa khác nội dung?** Phát hiện xung đột qua dữ liệu yêu cầu và từ chối.\n\n**Hai người mua cùng SKU?** Là hai thao tác khác nhau, vẫn cần bảo vệ tồn kho.\n\n**Lỗi dễ mắc** · Chỉ vô hiệu hóa nút đặt hàng trên giao diện.",
+        "extra": "### Câu hỏi mở rộng\n\n**Hai yêu cầu cùng mua một sản phẩm có nhất thiết là trùng không?**\n\nKhông. Hai lần mua chủ ý phải có hai định danh thao tác khác nhau. Khi retry sau timeout, client dùng lại khóa cũ. Ví dụ, khóa K đã tạo đơn 81 thì retry cùng nội dung trả lại đơn 81. Nếu khóa K được gửi với số lượng khác, em từ chối vì nội dung xung đột. Hai khách có khóa khác nhau vẫn phải cạnh tranh tồn kho."
+      }
+    ]
+  },
+  {
+    "label": "Kiểm thử và xử lý lỗi",
+    "questions": [
+      {
+        "id": "q-465",
+        "drill": "### Luyện trả lời\n\nUnit test cô lập một đơn vị logic để kiểm tra nhanh nhiều nhánh. Integration test kiểm tra các thành phần thật phối hợp, chẳng hạn mapping JPA với PostgreSQL.\n\n**Ví dụ** Test phí vận chuyển bằng hàm giả, sau đó dùng DB thật để kiểm tra ràng buộc khóa ngoại của đơn.\n\n### Hỏi sâu thêm\n\n**Unit test qua có chắc SQL đúng?** Mock không kiểm tra được cú pháp SQL thật.\n\n**Khi nào cần E2E?** Khi muốn kiểm tra toàn bộ hành trình từ giao diện qua API tới kết quả.\n\n**Lỗi dễ mắc** · Khởi động toàn bộ ứng dụng cho mọi phép tính đơn giản."
+      },
+      {
+        "id": "q-472",
+        "drill": "### Luyện trả lời\n\nMockito tạo đối tượng thay thế và hỗ trợ lập trình phản hồi hoặc xác minh tương tác. Em dùng khi cần tái hiện lỗi khó tạo với dịch vụ thật.\n\n**Ví dụ** when(stock.reserve(\"A\",1)).thenReturn(false) để kiểm tra đơn không được lưu nếu hết hàng.\n\n### Hỏi sâu thêm\n\n**Xác minh tác dụng phụ ra sao?** verify(repo, never()).save(any()) khi yêu cầu bị từ chối.\n\n**Nên mock class đang test?** Nên chạy logic thật và thay dependency ở biên.\n\n**Lỗi dễ mắc** · Verify từng lời gọi nội bộ khiến test dễ vỡ khi refactor."
+      },
+      {
+        "id": "q-476",
+        "drill": "### Luyện trả lời\n\nWebMvcTest nạp lát cắt MVC để kiểm tra routing, chuyển JSON, validation và mã HTTP. Em thay service bằng test double khi chỉ cần kiểm tra hợp đồng controller.\n\n**Ví dụ** Gửi JSON có qty bằng 0 với quyền hợp lệ rồi kiểm tra 400 và service chưa được gọi.\n\n### Hỏi sâu thêm\n\n**Nhận 403 thay vì 400?** Kiểm tra xác thực, quyền và cấu hình CSRF của test.\n\n**Có kiểm chứng SQL không?** Cần test repository hoặc integration riêng.\n\n**Lỗi dễ mắc** · Vô hiệu hóa mọi filter khi mục tiêu là kiểm tra phân quyền."
+      },
+      {
+        "id": "q-479",
+        "drill": "### Luyện trả lời\n\nEm chủ động gây lỗi sau khi đã ghi một phần, gọi service qua Spring proxy rồi đọc lại trong giao dịch độc lập. Mục tiêu là chứng minh cả đơn, tồn và sự kiện đều nhất quán.\n\n**Ví dụ** Tồn ban đầu 5. Gây RuntimeException sau khi giữ 2 món. Sau rollback phải còn 5 và không có đơn hay outbox của lần thử.\n\n### Hỏi sâu thêm\n\n**Tại sao không bọc cả test trong transaction tự rollback?** Nó có thể che biên giao dịch sai trong service.\n\n**Làm sao chắc lỗi xảy ra sau ghi?** Chèn điểm lỗi có kiểm soát và xác nhận đã đi qua bước ghi.\n\n**Lỗi dễ mắc** · Chỉ assert có exception mà không đọc lại dữ liệu."
+      },
+      {
+        "id": "q-480",
+        "title": "Em viết test nào để phát hiện hai khách cùng mua được sản phẩm cuối?",
+        "drill": "### Luyện trả lời\n\nEm cho hai khách mua cùng một món cuối qua hai giao dịch riêng và chờ cả hai hoàn thành. Kết quả phải có một đơn, một phản hồi hết hàng và tồn bằng 0.\n\n**Ví dụ** Dùng CyclicBarrier để hai luồng xuất phát gần nhau, đặt timeout và kiểm tra cả hai Future.\n\n### Hỏi sâu thêm\n\n**Sao dùng hai khóa idempotency?** Tránh cơ chế chống trùng che lỗi tranh chấp.\n\n**Chạy một lần qua có đủ?** Không, nên kiểm soát điểm xen kẽ ở phiên bản lỗi và chạy lặp.\n\n**Lỗi dễ mắc** · Tính mọi lỗi 500 là từ chối hết hàng hợp lệ.",
+        "extra": "### Tình huống thực tế\n\nEm dùng integration test với cùng loại database như ứng dụng vì mock repository không tái hiện được cách DB khóa dòng.\n\n1. Tạo SKU có tồn kho 1 và commit trước khi chạy hai luồng. Mỗi khách có khóa idempotency riêng để tránh cơ chế chống trùng che lỗi.\n2. Mỗi luồng dùng giao dịch riêng. Cho cả hai đợi ở `CyclicBarrier` trước khi gọi service, đặt timeout và thu kết quả của cả hai. Không bỏ qua exception từ tác vụ nền.\n3. Đọc lại bằng giao dịch mới. Kiểm tra đúng một đơn cho SKU, đúng một lần trừ kho và đúng một lỗi hết hàng. Lỗi 500 hay timeout đều làm test thất bại.\n\nNếu hai đơn được tạo nhưng cả hai luồng cùng ghi số tồn 0, phép kiểm tra số đơn sẽ bắt được lỗi.\n\n### Câu hỏi mở rộng\n\n**Hai luồng cùng xuất phát có chắc tái hiện lỗi không?**\n\nKhông. Hệ điều hành vẫn có thể chạy chúng tuần tự. Với phiên bản lỗi đọc rồi ghi, em đặt điểm đồng bộ trong test ngay sau khi cả hai đọc xong và trước khi ghi để tái hiện đúng thứ tự. Em không đặt điểm chờ này sau thao tác giữ khóa vì luồng kia có thể không bao giờ đến được đó."
+      }
+    ]
+  },
+  {
+    "label": "Thiết kế và mở rộng",
+    "questions": [
+      {
+        "id": "q-017",
+        "drill": "### Luyện trả lời\n\nCoVie là modular monolith. Các module có trách nhiệm riêng nhưng chạy trong cùng ứng dụng backend. Cách này giúp phối hợp giao dịch đơn hàng với tồn kho mà chưa cần xử lý giao dịch phân tán.\n\n**Ví dụ** Checkout gọi Inventory qua giao diện module thay vì sửa trực tiếp bảng của module khác.\n\n### Hỏi sâu thêm\n\n**Khi nào cân nhắc tách service?** Khi một phần cần triển khai, mở rộng hoặc vận hành độc lập và có ranh giới dữ liệu rõ.\n\n**Tách frontend có thành microservices?** Không thể kết luận chỉ từ số ứng dụng giao diện.\n\n**Lỗi dễ mắc** · Gọi mỗi package Java là một microservice."
+      },
+      {
+        "id": "q-084",
+        "drill": "### Luyện trả lời\n\nStrategy đóng gói các thuật toán cùng mục tiêu sau một hợp đồng. Em để nơi lựa chọn chọn thuật toán, nơi tính tổng chỉ gọi hợp đồng.\n\n**Ví dụ** ShippingFee có hai cách tính theo khoảng cách hoặc đồng giá. Với cùng đơn, thay strategy để so kết quả.\n\n### Hỏi sâu thêm\n\n**Khác Factory thế nào?** Factory lo tạo hoặc chọn đối tượng, Strategy biểu diễn hành vi thay thế.\n\n**Cần tạo class riêng mọi lúc?** Lambda đủ nếu quy tắc nhỏ và interface phù hợp.\n\n**Lỗi dễ mắc** · Chuyển if sang nhiều lớp nhưng vẫn kiểm tra từng kiểu trong hàm tính tổng."
+      },
+      {
+        "id": "q-086",
+        "drill": "### Luyện trả lời\n\nBuilder cho phép đặt tên rõ các lựa chọn trước khi tạo đối tượng. Em dùng khi constructor dài có nhiều trường tùy chọn cùng kiểu, kiểm tra ràng buộc lúc build.\n\n**Ví dụ** OrderFilter.builder().shopId(7).status(\"PAID\").build() dễ đọc hơn chuỗi tham số null.\n\n### Hỏi sâu thêm\n\n**Builder có tự bảo đảm bất biến?** Đối tượng đích vẫn cần bảo vệ trường có thể sửa.\n\n**Chỉ có hai trường bắt buộc?** Constructor hoặc record thường đơn giản hơn.\n\n**Lỗi dễ mắc** · Để build trả đối tượng thiếu dữ liệu bắt buộc."
+      },
+      {
+        "id": "q-025",
+        "drill": "### Luyện trả lời\n\nEntity có danh tính và vòng đời persistence. DTO mang dữ liệu theo hợp đồng giữa các tầng. Em chọn rõ trường được đọc và ghi để tránh lộ chi tiết lưu trữ.\n\n**Ví dụ** CreateOrderRequest chứa SKU, số lượng. OrderResponse có mã đơn và tổng do backend tính.\n\n### Hỏi sâu thêm\n\n**Client gửi giá thấp hơn thì sao?** Tính lại từ nguồn giá hợp lệ.\n\n**Map dữ liệu có quan hệ lazy ở đâu?** Trong phạm vi truy vấn phù hợp hoặc dùng projection.\n\n**Lỗi dễ mắc** · Sao chép mọi field từ request vào entity."
+      },
+      {
+        "id": "q-097",
+        "drill": "### Luyện trả lời\n\nEnum biểu diễn tập giá trị hữu hạn tại thời điểm biên dịch. Em dùng cho trạng thái đơn để hạn chế lỗi chính tả và gom quy tắc chuyển trạng thái.\n\n**Ví dụ** OrderStatus.PAID có thể chuyển sang SHIPPED nếu nghiệp vụ cho phép, nhưng không tự quay về NEW.\n\n### Hỏi sâu thêm\n\n**Lưu ordinal có rủi ro gì?** Đổi thứ tự khai báo có thể đổi ý nghĩa dữ liệu cũ.\n\n**Lưu tên rồi đổi tên thì sao?** Cần migration hoặc mã lưu trữ ổn định.\n\n**Lỗi dễ mắc** · Xem enum như cơ chế tự động kiểm tra mọi chuyển trạng thái."
+      }
+    ]
+  },
+  {
+    "label": "Xử lý đồng thời",
+    "questions": [
+      {
+        "id": "q-122",
+        "drill": "### Luyện trả lời\n\nConcurrentHashMap hỗ trợ truy cập đồng thời và có các thao tác nguyên tử theo khóa. HashMap thông thường cần phối hợp bên ngoài nếu có cập nhật cấu trúc đồng thời.\n\n**Ví dụ** counts.merge(\"A\",1,Integer::sum) trên ConcurrentHashMap tránh tách get và put khi tăng bộ đếm.\n\n### Hỏi sâu thêm\n\n**Giá trị ArrayList có tự an toàn?** Không, đối tượng chứa trong map cần cơ chế riêng.\n\n**Có dùng null làm key hoặc value?** ConcurrentHashMap không cho phép.\n\n**Lỗi dễ mắc** · Coi cập nhật hai khóa riêng biệt như một giao dịch."
+      },
+      {
+        "id": "q-176",
+        "drill": "### Luyện trả lời\n\nDeadlock xảy ra khi các luồng giữ tài nguyên và chờ nhau thành vòng. Em tìm thứ tự lấy khóa và áp dụng cùng thứ tự cho mọi luồng.\n\n**Ví dụ** Luồng A giữ kho 1 đợi 2, B giữ kho 2 đợi 1. Cả hai nên khóa theo ID tăng dần.\n\n### Hỏi sâu thêm\n\n**Phát hiện ở JVM thế nào?** Kiểm tra thread dump và chủ sở hữu từng khóa.\n\n**Khác chờ lâu thế nào?** Chờ lâu có thể vẫn tiến triển, deadlock có vòng phụ thuộc không tự giải phóng.\n\n**Lỗi dễ mắc** · Chỉ tăng số luồng khi hệ thống đang kẹt khóa."
+      },
+      {
+        "id": "q-178",
+        "drill": "### Luyện trả lời\n\nvolatile bảo đảm quan hệ hiển thị và thứ tự bộ nhớ cho lần ghi rồi đọc tương ứng trên cùng biến. Em dùng cho cờ dừng đơn giản, còn phép cập nhật nhiều bước cần cơ chế khác.\n\n**Ví dụ** Một worker kiểm tra volatile boolean stopped giữa các nhiệm vụ. Luồng điều khiển đặt stopped=true.\n\n### Hỏi sâu thêm\n\n**Vì sao count++ vẫn mất lượt?** Hai luồng có thể đọc cùng giá trị rồi cùng ghi kết quả.\n\n**Worker đang chờ I/O có dừng ngay?** Cờ chỉ có tác dụng khi luồng kiểm tra lại.\n\n**Lỗi dễ mắc** · Gắn volatile cho tham chiếu rồi coi mọi field bên trong đều được đồng bộ."
+      },
+      {
+        "id": "q-182",
+        "drill": "### Luyện trả lời\n\nExecutorService tách việc nộp tác vụ khỏi quản lý luồng và vòng đời thực thi. Em chọn giới hạn song song, hàng đợi và cách xử lý quá tải theo tài nguyên phía sau.\n\n**Ví dụ** Future&lt;Integer> f = pool.submit(() -> 42) cho phép nhận kết quả qua f.get().\n\n### Hỏi sâu thêm\n\n**Task ném lỗi thì sao?** Future.get có thể ném ExecutionException chứa nguyên nhân.\n\n**shutdown làm gì?** Ngừng nhận việc mới và để việc đã nộp tiếp tục, cần chờ nếu muốn xác nhận đã kết thúc.\n\n**Lỗi dễ mắc** · Tạo pool mới cho từng request rồi không đóng."
+      },
+      {
+        "id": "q-184",
+        "drill": "### Luyện trả lời\n\nCompletableFuture giúp ghép các bước bất đồng bộ. Em chạy song song các truy vấn độc lập rồi kết hợp khi có đủ kết quả, quy định rõ timeout và lỗi.\n\n**Ví dụ** priceFuture.thenCombine(stockFuture, Quote::new) tạo báo giá khi cả hai hoàn thành thành công.\n\n### Hỏi sâu thêm\n\n**thenCompose dùng khi nào?** Khi bước kế tiếp phụ thuộc kết quả trước và tự trả một future.\n\n**Timeout có hủy công việc phía sau?** Không bảo đảm, cần giới hạn cả lời gọi I/O.\n\n**Lỗi dễ mắc** · Gọi join ngay sau từng lần submit khiến các bước chạy nối tiếp."
+      }
+    ]
+  },
+  {
+    "label": "PostgreSQL chuyên sâu",
+    "questions": [
+      {
+        "id": "q-351",
+        "drill": "### Luyện trả lời\n\nIsolation quy định các giao dịch quan sát thay đổi của nhau thế nào. Em chọn theo sai lệch nghiệp vụ chấp nhận được và chi phí chờ hoặc thử lại.\n\n**Ví dụ** PostgreSQL Read Committed có thể thấy hai giá trị khác nhau khi cùng giao dịch đọc hai lần và bên khác commit ở giữa.\n\n### Hỏi sâu thêm\n\n**Repeatable Read của PostgreSQL thay đổi gì?** Các lần đọc thông thường dùng snapshot nhất quán trong giao dịch.\n\n**Serializable có thể báo lỗi?** Có, ứng dụng cần sẵn sàng thử lại toàn giao dịch khi gặp serialization failure.\n\n**Lỗi dễ mắc** · Giả định mọi DB triển khai các mức cô lập giống nhau."
+      },
+      {
+        "id": "q-359",
+        "drill": "### Luyện trả lời\n\nSELECT FOR UPDATE khóa các dòng được chọn để điều phối việc sửa trong giao dịch. Em giữ khóa ngắn và thực hiện kiểm tra cùng cập nhật trước commit.\n\n**Ví dụ** BEGIN rồi SELECT qty FROM stock WHERE sku='A' FOR UPDATE. Kiểm tra số lượng, ghi thay đổi rồi COMMIT hoặc ROLLBACK.\n\n### Hỏi sâu thêm\n\n**SELECT thường trên PostgreSQL có phải chờ khóa dòng này?** Thường vẫn đọc được phiên bản phù hợp snapshot.\n\n**Nếu không có dòng nào?** Không có dòng để khóa, cần unique constraint cho trường hợp tạo mới cạnh tranh.\n\n**Lỗi dễ mắc** · Chạy câu khóa ở chế độ tự commit rồi cập nhật trong giao dịch khác."
+      },
+      {
+        "id": "q-365",
+        "drill": "### Luyện trả lời\n\nEXPLAIN cho kế hoạch ước tính. EXPLAIN ANALYZE thực thi truy vấn và bổ sung số liệu thực tế. Em đọc từ các nút quét, so số hàng dự đoán với thực tế và số vòng lặp.\n\n**Ví dụ** EXPLAIN (ANALYZE, BUFFERS) SELECT id FROM orders WHERE customer_id=42 cho biết cách đọc dữ liệu và số buffer liên quan.\n\n### Hỏi sâu thêm\n\n**Ước lượng lệch lớn?** Kiểm tra thống kê và phân bố dữ liệu trước khi thêm index.\n\n**Có chạy tùy ý với UPDATE?** Lệnh thực sự cập nhật, chỉ thử trong môi trường kiểm soát.\n\n**Lỗi dễ mắc** · Cộng thời gian của tất cả node dù node cha đã bao gồm node con."
+      },
+      {
+        "id": "q-366",
+        "drill": "### Luyện trả lời\n\nMigration lưu thay đổi schema dưới dạng phiên bản. Flyway theo dõi migration đã chạy để môi trường mới và cũ tiến về cùng cấu trúc theo thứ tự.\n\n**Ví dụ** V1__create_orders.sql tạo bảng. V2__add_note.sql bổ sung cột thay vì sửa lại V1 đã triển khai.\n\n### Hỏi sâu thêm\n\n**Sửa migration đã áp dụng gây gì?** Có thể làm checksum không khớp khi validate.\n\n**Thêm cột bắt buộc cho dữ liệu cũ?** Triển khai theo bước thêm cột, điền dữ liệu, kiểm tra rồi áp ràng buộc.\n\n**Lỗi dễ mắc** · Chỉ chạy thử từ database trống."
+      },
+      {
+        "id": "q-318",
+        "drill": "### Luyện trả lời\n\nHikariCP là một pool cho ứng dụng mượn kết nối đã mở và dùng lại sau khi trả. Em giới hạn số kết nối theo khả năng DB và theo dõi thời gian chờ lấy connection.\n\n**Ví dụ** 4 instance có pool tối đa 20 mỗi instance có thể cần 80 kết nối, chưa kể tác vụ khác.\n\n### Hỏi sâu thêm\n\n**close trên connection do pool quản lý?** Thông thường trả kết nối về pool.\n\n**Chờ lâu có nên tăng ngay?** Kiểm tra truy vấn chậm, giao dịch dài và rò rỉ trước.\n\n**Lỗi dễ mắc** · Giữ connection trong lúc gọi dịch vụ mạng chậm."
+      }
+    ]
+  },
+  {
+    "label": "Cache và sự kiện",
+    "questions": [
+      {
+        "id": "q-417",
+        "drill": "### Luyện trả lời\n\nCache-aside để ứng dụng chủ động đọc cache. Khi thiếu, ứng dụng đọc nguồn chính rồi lưu kết quả với thời gian sống phù hợp. Em dùng cho dữ liệu đọc nhiều có thể chấp nhận trễ.\n\n**Ví dụ** Lần đầu lấy product:7 đọc PostgreSQL, lần sau lấy Redis nếu mục còn hợp lệ.\n\n### Hỏi sâu thêm\n\n**Redis lỗi thì sao?** Có thể đọc DB với giới hạn tải nếu nghiệp vụ cho phép.\n\n**Nhiều request cùng miss?** Gộp các lần nạp cùng khóa để bảo vệ DB.\n\n**Lỗi dễ mắc** · Dùng giá cache làm quyết định thanh toán cuối cùng."
+      },
+      {
+        "id": "q-418",
+        "drill": "### Luyện trả lời\n\nInvalidation loại bỏ dữ liệu cache không còn đúng. Em xác định các khóa bị ảnh hưởng, thời điểm xóa sau commit và mức độ trễ được phép.\n\n**Ví dụ** Đổi giá sản phẩm 7 có thể ảnh hưởng cả product:7 và danh sách bán chạy có chứa giá.\n\n### Hỏi sâu thêm\n\n**Xóa trước commit có gì sai?** Request khác có thể nạp lại giá cũ.\n\n**Xóa sau commit đã tuyệt đối an toàn?** Một lượt đọc cũ vẫn có thể ghi lại muộn, cần phiên bản hoặc TTL tùy yêu cầu.\n\n**Lỗi dễ mắc** · Quên khóa của các danh sách tổng hợp."
+      },
+      {
+        "id": "q-422",
+        "drill": "### Luyện trả lời\n\nOutbox ghi thay đổi nghiệp vụ và bản ghi sự kiện trong cùng giao dịch DB. Worker gửi sự kiện sau đó. Nhờ vậy có thể tiếp tục gửi khi ứng dụng dừng ngay sau commit.\n\n**Ví dụ** Đơn 81 và sự kiện OrderCreated cùng commit. Broker lỗi thì bản ghi vẫn còn để worker thử lại.\n\n### Hỏi sâu thêm\n\n**Gửi xong rồi worker chết trước khi đánh dấu?** Có thể gửi trùng, consumer cần xử lý idempotent.\n\n**Theo dõi gì?** Tuổi sự kiện chưa gửi lâu nhất và số lần thử thất bại.\n\n**Lỗi dễ mắc** · Cam kết mỗi sự kiện chỉ được nhận đúng một lần."
+      },
+      {
+        "id": "q-425",
+        "drill": "### Luyện trả lời\n\nRetry phù hợp lỗi tạm thời khi thao tác có thể lặp an toàn. Em tăng khoảng nghỉ theo cấp số nhân, thêm độ lệch ngẫu nhiên và giới hạn tổng thời gian.\n\n**Ví dụ** Thử lại sau khoảng 100, 200, 400 ms với jitter, dừng nếu hết ngân sách thời gian.\n\n### Hỏi sâu thêm\n\n**Lỗi validation có retry?** Dữ liệu không đổi thì không nên.\n\n**Timeout tạo đơn có nghĩa chưa ghi?** Không chắc, dùng cùng khóa idempotency khi gửi lại.\n\n**Lỗi dễ mắc** · Để nhiều tầng cùng retry không giới hạn làm tải nhân lên."
+      },
+      {
+        "id": "q-440",
+        "drill": "### Luyện trả lời\n\nQueue tách thời điểm phát sinh việc khỏi thời điểm xử lý. Em dùng cho tác vụ như gửi thông báo khi chấp nhận độ trễ và có thể xử lý thất bại độc lập.\n\n**Ví dụ** Sau khi đơn được ghi bền vững, worker nhận việc gửi email và xác nhận sau khi xử lý.\n\n### Hỏi sâu thêm\n\n**Worker chết trước ACK?** Tùy cấu hình, broker có thể phát lại, nên chống trùng.\n\n**Tin lỗi lặp mãi?** Giới hạn thử lại và chuyển sang hàng đợi lỗi để kiểm tra.\n\n**Lỗi dễ mắc** · Thông báo đã gửi chỉ vì đã đưa việc vào queue."
+      }
+    ]
+  },
+  {
+    "label": "Công cụ phát triển",
+    "questions": [
+      {
+        "id": "q-485",
+        "drill": "### Luyện trả lời\n\nImage là mẫu đóng gói ứng dụng và môi trường chạy. Container là một instance của image với cấu hình và lớp ghi riêng. Em dùng cùng image cho các môi trường, thay cấu hình lúc chạy.\n\n**Ví dụ** Hai container từ cùng image API có thể ánh xạ ra hai cổng host khác nhau.\n\n### Hỏi sâu thêm\n\n**Xóa container thì dữ liệu ở lớp ghi còn không?** Cần volume hoặc lưu ngoài nếu muốn giữ.\n\n**Dừng container có xóa image?** Không, vòng đời khác nhau.\n\n**Lỗi dễ mắc** · Ghi dữ liệu bền vững chỉ vào lớp ghi container."
+      },
+      {
+        "id": "q-487",
+        "drill": "### Luyện trả lời\n\nCompose mô tả nhiều service, mạng và volume trong cùng cấu hình. Em dùng để khởi động API, PostgreSQL, Redis và MinIO nhất quán khi phát triển.\n\n**Ví dụ** Nếu service DB tên db, container API cùng mạng có thể kết nối tới db:5432.\n\n### Hỏi sâu thêm\n\n**Sao không dùng localhost?** Trong container API, localhost chỉ chính container đó.\n\n**DB khởi động trước có chắc sẵn sàng?** Dùng healthcheck phù hợp và cơ chế kết nối lại.\n\n**Lỗi dễ mắc** · Nhầm cổng host được công bố với cổng nội bộ service."
+      },
+      {
+        "id": "q-493",
+        "drill": "### Luyện trả lời\n\nMaven quản lý dependency và các pha build. pom.xml mô tả tọa độ artifact, phiên bản, thư viện, plugin và cấu hình cần để tái lập bản dựng.\n\n**Ví dụ** mvn test chạy tới pha test. mvn verify chạy qua đóng gói và các kiểm tra tích hợp đã được cấu hình.\n\n### Hỏi sâu thêm\n\n**Tìm nguồn của thư viện bắc cầu?** Xem mvn dependency:tree.\n\n**scope test có tác dụng gì?** Chỉ đưa dependency vào quá trình biên dịch và chạy test theo scope đó.\n\n**Lỗi dễ mắc** · Nghĩ package luôn chạy mọi integration test."
+      },
+      {
+        "id": "q-495",
+        "drill": "### Luyện trả lời\n\nCI kiểm tra thay đổi thường xuyên bằng build và test tự động. Continuous delivery giữ bản phát hành sẵn sàng để duyệt, continuous deployment tự phát hành khi đủ điều kiện.\n\n**Ví dụ** Pull request chạy unit test và integration test. Bản đã duyệt dùng lại đúng artifact đã kiểm tra.\n\n### Hỏi sâu thêm\n\n**Test lỗi thì sao?** Chặn bước phát hành, xem log và sửa nguyên nhân.\n\n**Rollback cần chuẩn bị gì?** Artifact trước đó và khả năng tương thích schema.\n\n**Lỗi dễ mắc** · Dựng lại từ nhánh đã thay đổi thay vì dùng artifact đã kiểm tra."
+      },
+      {
+        "id": "q-498",
+        "drill": "### Luyện trả lời\n\nMerge kết hợp lịch sử các nhánh, có thể tạo merge commit. Rebase phát lại thay đổi trên nền mới và tạo commit có ID mới. Em thường chỉ rebase phần lịch sử riêng chưa chia sẻ.\n\n**Ví dụ** Nhánh chính thêm C sau khi em tạo B. Rebase phát lại B thành B mới nằm sau C.\n\n### Hỏi sâu thêm\n\n**Merge luôn tạo commit mới?** Có thể fast-forward nếu lịch sử cho phép.\n\n**Sau xử lý xung đột cần làm gì?** Kiểm tra diff và chạy lại test vì ghép thành công chưa chứng minh đúng logic.\n\n**Lỗi dễ mắc** · Viết lại lịch sử nhánh chung khi chưa phối hợp."
+      }
+    ]
+  },
+  {
+    "label": "Thực hành viết mã",
+    "questions": [
+      {
+        "id": "q-519",
+        "drill": "### Luyện trả lời\n\nEm duyệt chuỗi một lần và dùng map đếm theo code point. Mỗi lần gặp lại thì cộng 1. Với n code point và k giá trị khác nhau, thời gian kỳ vọng O(n), bộ nhớ O(k).\n\n**Ví dụ**\n\n```java\nMap<Integer,Integer> freq = new LinkedHashMap<>();\ns.codePoints().forEach(c -> freq.merge(c,1,Integer::sum));\n```\n\n### Hỏi sâu thêm\n\n**Với aba được gì?** Mã của a có 2 và b có 1, giữ thứ tự gặp.\n\n**Code point luôn là một ký tự nhìn thấy?** Một cụm hiển thị có thể gồm nhiều code point.\n\n**Lỗi dễ mắc** · Dùng char rồi tách đôi ký tự ngoài BMP."
+      },
+      {
+        "id": "q-521",
+        "drill": "### Luyện trả lời\n\nEm đưa phần tử vào LinkedHashSet để chỉ giữ lần xuất hiện đầu tiên rồi tạo danh sách mới. Chi phí kỳ vọng tuyến tính nếu hàm băm tốt.\n\n**Ví dụ**\n\n```java\nList<String> result = new ArrayList<>(new LinkedHashSet<>(items));\n```\n\n### Hỏi sâu thêm\n\n**B,A,B,C,A cho gì?** B,A,C.\n\n**Nếu cần duy nhất theo SKU mà giữ sản phẩm đầu?** Dùng LinkedHashMap và putIfAbsent với giá trị sản phẩm khác null.\n\n**Lỗi dễ mắc** · Dùng HashSet rồi phụ thuộc vào thứ tự duyệt."
+      },
+      {
+        "id": "q-524",
+        "drill": "### Luyện trả lời\n\nEm dùng groupingBy với khóa là trạng thái đơn. Mỗi nhóm chứa các đơn có cùng trạng thái. Nếu chỉ cần thống kê số lượng thì dùng thêm counting.\n\n**Ví dụ**\n\n```java\nvar groups = orders.stream().collect(Collectors.groupingBy(Order::status));\n```\n\n### Hỏi sâu thêm\n\n**Danh sách rỗng?** Trả map rỗng, không tự có từng trạng thái bằng 0.\n\n**Cần thứ tự xuất hiện của nhóm?** Truyền LinkedHashMap::new và Collectors.toList() cho overload ba đối số.\n\n**Lỗi dễ mắc** · Nhầm Map trạng thái sang danh sách với Map trạng thái sang số lượng."
+      },
+      {
+        "id": "q-527",
+        "drill": "### Luyện trả lời\n\nEm đánh số dòng trong từng nhóm khách theo thời điểm giảm dần, dùng ID phân định khi trùng giờ rồi lấy dòng số 1. Giả sử thời điểm tạo luôn có giá trị.\n\n**Ví dụ**\n\n```sql\nWITH ranked AS (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC, id DESC) AS rn\nFROM orders o) SELECT *\nFROM ranked\nWHERE rn=1;\n```\n\n### Hỏi sâu thêm\n\n**Hai đơn cùng giờ?** Đơn ID lớn hơn được chọn theo quy ước đã nêu.\n\n**Cần mọi đơn đồng hạng?** Dùng RANK chỉ theo thời gian rồi lấy hạng 1.\n\n**Lỗi dễ mắc** · Lấy MAX(id) khi ID không biểu diễn thời gian."
+      },
+      {
+        "id": "q-529",
+        "drill": "### Luyện trả lời\n\nEm dùng NOT EXISTS để giữ sản phẩm không có dòng hàng khớp. Trước khi viết truy vấn em thống nhất đơn hủy có được xem là đã mua hay không.\n\n**Ví dụ**\n\n```sql\nSELECT p.id\nFROM products p\nWHERE NOT EXISTS (SELECT 1\nFROM order_items i\nWHERE i.product_id=p.id);\n```\n\n### Hỏi sâu thêm\n\n**Nếu chỉ tính đơn đã trả tiền?** Join orders bên trong truy vấn con và lọc trạng thái PAID.\n\n**Vì sao thận trọng với NOT IN?** Giá trị null trong tập con có thể làm điều kiện thành UNKNOWN.\n\n**Lỗi dễ mắc** · Quên tương quan theo p.id khiến điều kiện áp cho cả bảng."
+      }
+    ]
+  }
+]

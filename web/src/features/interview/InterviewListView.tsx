@@ -46,8 +46,7 @@ import { PublishedConflictReview } from "./PublishedConflictReview";
 import { InterviewRightRail } from "./InterviewRightRail";
 import { InterviewPresentationModal } from "./InterviewPresentationModal";
 import { getUrlParams, updateUrlParams } from "@/lib/utils/urlParams";
-import { InterviewStudyPlan } from "./InterviewStudyPlan";
-import { INTERVIEW_SESSIONS, clearInterviewViewState, DEFAULT_INTERVIEW_FILTER, getInterviewViewState, saveInterviewViewState } from "@/lib/interview/viewState";
+import { clearInterviewViewState, DEFAULT_INTERVIEW_FILTER, getInterviewViewState, saveInterviewViewState } from "@/lib/interview/viewState";
 import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 
 export interface InterviewListViewProps {
@@ -80,8 +79,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
   const [initialView] = useState(getInterviewViewState);
   const [filter, setFilter] = useState<InterviewFilterState>(initialView.filter);
   const [recallMode, setRecallMode] = useState<RecallMode>(initialView.recallMode);
-  const [viewMode, setViewMode] = useState(initialView.viewMode);
-  const session = INTERVIEW_SESSIONS.find(item => item.view === viewMode);
+  const [viewMode, setViewMode] = useState<"list" | "path">(initialView.viewMode);
   const [pageSize, setPageSize] = useState<number | "all">(initialView.pageSize);
   const [currentPage, setCurrentPage] = useState<number>(initialView.currentPage);
   const [directQuestionId, setDirectQuestionId] = useState<string | null>(() => getUrlParams().get("questionId"));
@@ -334,9 +332,6 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
 
   // Filter questions dynamically (pedagogical sort when topic/priority or Wave 1 Java/OOP is active)
   const filteredQuestions = useMemo(() => {
-    if (session) {
-      return session.ids.flatMap(id => mergedQuestions.filter(question => question.id === id));
-    }
     const matched = filterInterviewQuestions(mergedQuestions, filter, progress);
     if (
       (filter.topic && filter.topic !== "all") ||
@@ -347,7 +342,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
       return sortInterviewQuestionsPedagogically(matched);
     }
     return matched;
-  }, [mergedQuestions, filter, progress, session]);
+  }, [mergedQuestions, filter, progress]);
 
   // The URL target takes priority over persisted filters, without mutating them.
   const directQuestion = directQuestionId
@@ -435,14 +430,15 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
           </div>
 
           <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            Luyện giải thích một luồng đặt hàng từ giỏ hàng đến lúc trừ kho. Dùng kho câu hỏi để tra cứu khi cần đào sâu.
+            Tổng hợp câu hỏi phỏng vấn thực tế từ các công ty công nghệ hàng đầu (FPT, Viettel, VNG, VNPay, Shopee, Techcombank).
+            Ôn luyện từ nền tảng <strong>Java Core, Concurrency, JVM</strong> đến <strong>Spring Boot & Database</strong>.
           </p>
         </div>
 
         {/* Action buttons: Presentation, Add question (only in Edit mode) & switch to LeetCode practice */}
         <div className="flex flex-wrap items-center gap-2.5 self-start">
           {/* Compact fallback when the sticky right rail is hidden. */}
-          <div className={session ? undefined : "2xl:hidden"}>
+          <div className="2xl:hidden">
             <InterviewTextSizeControl value={textScale} onChange={changeTextScale} />
           </div>
           <button
@@ -528,14 +524,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
         publishedCache={publishedCache}
         conflictingIds={publishedConflicts}
       />}
-      {!directQuestionId && (
-        <InterviewStudyPlan
-          view={viewMode}
-          onSelect={setViewMode}
-          learned={hydrated && canMarkProgress ? isLearned : undefined}
-        />
-      )}
-      {!session && <section aria-label="Thống kê tiến độ ôn luyện">
+      <section aria-label="Thống kê tiến độ ôn luyện">
         <InterviewStatsCard
           questions={initialQuestions}
           progress={progress}
@@ -544,14 +533,14 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
           activeStatusFilter={filter.status}
           onSelectStatusFilter={handleSelectStatusFilter}
         />
-      </section>}
+      </section>
 
       {canMarkProgress && <InterviewMergeRecovery progress={progress} drafts={drafts} publishedCache={publishedCache} />}
 
 
 
       {/* 3. Filter Controls & Learning Path Switcher */}
-      {!session && <section aria-label="Bộ lọc câu hỏi" className="space-y-3">
+      <section aria-label="Bộ lọc câu hỏi" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-2xs">
             <button
@@ -658,10 +647,10 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
           onFilterChange={handleFilterChange}
           onResetFilter={handleResetFilter}
         />
-      </section>}
+      </section>
 
       {/* 4. Main Two-Column Layout on 2xl+ screens */}
-      <div className={session ? "min-w-0 overflow-x-clip" : "2xl:grid 2xl:grid-cols-[1fr_360px] 2xl:gap-8 2xl:items-start"}>
+      <div className="2xl:grid 2xl:grid-cols-[1fr_360px] 2xl:gap-8 2xl:items-start">
         {/* Left Column: Questions List Toolbar, Cards, Pagination & Footer */}
         <div className="space-y-8 min-w-0">
           <section aria-label="Danh sách câu hỏi phỏng vấn" className="space-y-4">
@@ -686,7 +675,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
                   / {visibleQuestions.length} câu hỏi
                 </span>
 
-                {!session && filter.status !== "all" && (
+                {filter.status !== "all" && (
                   <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 font-bold text-indigo-600 dark:text-indigo-400">
                     Lọc: {filter.status}
                   </span>
@@ -695,7 +684,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
 
               <div className="flex flex-wrap items-center gap-3">
                 {/* Page Size Selector */}
-                {!session && <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5">
                   <span>Hiển thị:</span>
                   <select
                     value={pageSize}
@@ -712,10 +701,10 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
                     <option value={100}>100 / trang</option>
                     <option value="all">Tất cả ({visibleQuestions.length})</option>
                   </select>
-                </div>}
+                </div>
 
                 {/* Bulk View Mode Switcher: Tóm tắt & Đầy đủ */}
-                {!session && filteredQuestions.length > 0 && (
+                {filteredQuestions.length > 0 && (
                   <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-0.5 shadow-2xs">
                     <button
                       type="button"
@@ -761,7 +750,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
             )}
 
             {/* Cards or Empty State */}
-            {!session && !hydrated && (filter.status === "learned" || filter.status === "review" || filter.status === "bookmarked") ? (
+            {!hydrated && (filter.status === "learned" || filter.status === "review" || filter.status === "bookmarked") ? (
               <div className="space-y-4">
                 {[1, 2, 3].map((i) => (
                   <div
@@ -777,8 +766,8 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
 
                   return (
                     <InterviewQuestionCard
-                      key={`${question.id}-${session?.view ?? recallMode}`}
-                      question={session ? { ...question, priority: undefined } : question}
+                      key={`${question.id}-${recallMode}`}
+                      question={question}
                       textScale={textScale}
                       canMarkProgress={canMarkProgress}
                       isLearned={isLearned(question.id)}
@@ -809,8 +798,8 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
                       onToggleLearned={() => canMarkProgress ? toggleLearned(question.id) : requestLogin()}
                       onToggleReview={() => canMarkProgress ? toggleReview(question.id) : requestLogin()}
                       onToggleBookmark={() => canMarkProgress ? toggleBookmark(question.id) : requestLogin()}
-                      defaultExpanded={!session && recallMode === "answers"}
-                      defaultShowSummary={!session}
+                      defaultExpanded={recallMode === "answers"}
+                      defaultShowSummary={true}
                     />
                   );
                 })}
@@ -925,7 +914,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
         </div>
 
         {/* Right Sticky Rail (Visible on 2xl+ / 27" screens) */}
-        {!session && <aside className="hidden 2xl:block sticky top-6 space-y-6">
+        <aside className="hidden 2xl:block sticky top-6 space-y-6">
           <InterviewRightRail
             textScale={textScale}
             onTextScaleChange={changeTextScale}
@@ -942,7 +931,7 @@ export function InterviewListView({ initialQuestions }: InterviewListViewProps) 
             }}
             onJumpToQuestion={handleJumpToQuestion}
           />
-        </aside>}
+        </aside>
       </div>
 
       {/* 6. Interview Edit Modal (Only active in Edit Mode) */}

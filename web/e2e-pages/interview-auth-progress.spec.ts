@@ -35,9 +35,10 @@ test("marking works with a verified session and stops immediately after logout",
   await page.goto("/interview/");
   const question=page.locator("#question-q-013");
   const mark=question.getByRole("button",{name:"Đánh dấu đã hiểu"});
+  await expect(page.getByRole("button",{name:"Mở menu tài khoản"})).toBeVisible();
   await expect(mark).toBeEnabled();
   await mark.click();
-  await expect(question.getByRole("button",{name:"Đã hiểu"})).toBeVisible();
+  await expect(question.getByRole("button",{name:"Đã hiểu",exact:true})).toBeVisible();
   const saved=await page.evaluate(()=>localStorage.getItem("interview-prep-progress-v1"));
   expect(saved).toContain("q-013");
   await page.getByRole("button",{name:"Mở menu tài khoản"}).click();

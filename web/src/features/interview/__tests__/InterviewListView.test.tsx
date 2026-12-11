@@ -3,8 +3,6 @@ import { describe, expect, it, beforeEach, vi } from "vitest";
 import { InterviewListView } from "../InterviewListView";
 import type { InterviewQuestion } from "@/lib/interview/types";
 import { saveDraft } from "@/lib/interview/draftStore";
-import { INTERVIEW_LESSONS, parseInterviewViewParams } from "@/lib/interview/viewState";
-import { getAllInterviewQuestions } from "@/lib/interview";
 
 vi.mock("@/components/ui/MermaidRenderer", () => ({ MermaidRenderer: () => null }));
 const accountMock = vi.hoisted(() => ({ role: "admin" as "admin" | "user", requestLogin: vi.fn() }));
@@ -45,44 +43,6 @@ describe("InterviewListView Component", () => {
     window.localStorage.clear();
     window.sessionStorage.clear();
     window.history.replaceState({}, "", "/interview");
-  });
-
-  it("shows each starter session in order with answers hidden and restores the full bank", async () => {
-    const questions = getAllInterviewQuestions();
-    window.history.replaceState({}, "", "/interview/?edit=true&view=java&recall=answers&difficulty=senior");
-    const { container } = render(<InterviewListView initialQuestions={questions} />);
-    const ids = () => Array.from(container.querySelectorAll("article[id^='question-']"), node => node.id.slice(9));
-    expect(ids()).toEqual(["q-067", "q-091", "q-112", "q-149"]);
-    expect(screen.getAllByText(/Xem tóm tắt nhanh/)).toHaveLength(4);
-    fireEvent.click(screen.getByRole("button", { name: /Spring và API đơn hàng/ }));
-    expect(ids()).toEqual(["q-192", "q-215", "q-190", "q-309"]);
-    fireEvent.click(screen.getByRole("button", { name: /Dữ liệu và đặt hàng/ }));
-    expect(ids()).toEqual(["q-336", "q-175", "q-410", "q-480"]);
-    await waitFor(() => expect(location.search).toContain("view=checkout"));
-    expect(location.search).toContain("edit=true");
-    fireEvent.click(screen.getByRole("button", { name: "Trở về kho câu hỏi" }));
-    expect(ids().length).toBeGreaterThan(4);
-    expect(ids().every(id => questions.find(q => q.id === id)?.difficulty === "senior")).toBe(true);
-  });
-
-  it("has 22 addressable lessons with five distinct, fully prepared questions each", () => {
-    const bank = new Map(getAllInterviewQuestions().map(q => [q.id, q]));
-    expect(INTERVIEW_LESSONS).toHaveLength(22);
-    const seen = new Set<string>();
-    for (const { ids, view } of INTERVIEW_LESSONS) {
-      expect(parseInterviewViewParams(new URLSearchParams({ view })).viewMode).toBe(view);
-      expect(ids).toHaveLength(5);
-      for (const id of ids) {
-        const question = bank.get(id)!;
-        const drill = question.answerMarkdown.split("\n---\n")[0];
-        expect(drill).toContain(question.summary);
-        expect(drill).toContain("**Ví dụ**");
-        expect(drill).toContain("**Lỗi dễ mắc**");
-        expect(drill.match(/\?\*\* .+/g)).toHaveLength(2);
-        seen.add(id);
-      }
-    }
-    expect(seen.size).toBe(110);
   });
 
   it("does not open the editor for ordinary users even if URL requests edit=true", () => {

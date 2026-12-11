@@ -1,75 +1,132 @@
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { INTERVIEW_LESSONS, STARTER_SESSIONS, type InterviewViewState } from "@/lib/interview/viewState";
+"use client";
 
-type View = InterviewViewState["viewMode"];
+import { useSearchParams } from "next/navigation";
+import { Bookmark, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
+import { useAccount } from "@/lib/auth/AccountProvider";
+import { useInterviewProgress } from "@/lib/interview/progress";
+import { useScrollRestoration } from "@/hooks/useScrollRestoration";
+import { getUrlParams } from "@/lib/utils/urlParams";
+import { MarkdownContent } from "@/features/practice/MarkdownContent";
+
+type Lesson = {
+  label: string;
+  questions: { id: string; title: string; drill: string; extra?: string }[];
+};
+
 const levels = [
-  { title: "P0 · Nền tảng", lessons: INTERVIEW_LESSONS.slice(0, 8) },
-  { title: "P1 · Đào sâu", lessons: INTERVIEW_LESSONS.slice(8, 16) },
-  { title: "P2 · Điểm cộng", lessons: INTERVIEW_LESSONS.slice(16) },
+  { label: "P0 · Nền tảng", start: 0, end: 8 },
+  { label: "P1 · Đào sâu", start: 8, end: 16 },
+  { label: "P2 · Điểm cộng", start: 16, end: 22 },
 ];
+const action = "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--muted-strong)] hover:bg-[var(--surface-hover)] aria-pressed:bg-[var(--primary-soft)] aria-pressed:text-[var(--primary-strong)] disabled:opacity-40";
 
-export function InterviewStudyPlan({ view, onSelect, learned }: {
-  view: View;
-  onSelect: (view: View) => void;
-  learned?: (id: string) => boolean;
-}) {
-  const index = INTERVIEW_LESSONS.findIndex(item => item.view === view);
-  const current = INTERVIEW_LESSONS[index];
-  const quick = STARTER_SESSIONS.find(item => item.view === view);
-  const progress = (ids: readonly string[]) => learned
-    ? ids.filter(learned).length + "/" + ids.length
-    : ids.length + " câu";
+export function InterviewStudyPlan({ lessons }: { lessons: Lesson[] }) {
+  const params = useSearchParams();
+  const index = Number(params.get("lesson")) - 1;
+  const current = Number.isInteger(index) && lessons[index] ? index : 0;
+  const lesson = lessons[current];
+  const openId = params.get("question");
+  const { user, loading, requestLogin } = useAccount();
+  const progress = useInterviewProgress();
+  const canSave = progress.hydrated && !loading && !!user && progress.canTrackProgress;
+  useScrollRestoration("interview_practice_scroll", progress.hydrated);
+
+  function navigate(next: number, question?: string) {
+    if (!lessons[next]) return;
+    const search = getUrlParams();
+    if (question) search.set("question", question);
+    else search.delete("question");
+    if (next === 0) search.delete("lesson");
+    else search.set("lesson", String(next + 1));
+    const url = window.location.pathname + (search.size ? "?" + search : "");
+    if (next === current) {
+      window.history.replaceState(null, "", url);
+      return;
+    }
+    window.history.pushState(null, "", url);
+    window.scrollTo(0, 0);
+  }
+
   return (
-    <section aria-label="Ôn phỏng vấn Java Backend" className="min-w-0 space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-bold text-[var(--foreground)]">Java Backend Fresher / Junior · 22 buổi</h2>
-        {(current || quick) && (
-          <button type="button" className="text-sm font-semibold text-[var(--primary)] hover:underline" onClick={() => onSelect("list")}>
-            Trở về kho câu hỏi
-          </button>
-        )}
-      </div>
-      <p className="text-sm text-[var(--muted-strong)]">
-        {current || quick ? "Thử trả lời mỗi câu trong 60 giây, nêu ví dụ rồi mở đáp án để luyện hai câu hỏi sâu."
-          : "Chọn P0 để bắt đầu với 5 câu. Lộ trình gồm 110 câu, chia mức riêng cho Fresher / Junior. Các bộ lọc bên dưới áp dụng cho toàn bộ kho."}
-      </p>
-      <div className="grid gap-2 md:grid-cols-3">
-        {levels.map(({ title, lessons }) => {
-          const selected = lessons.find(item => item.view === view);
-          const next = selected ?? lessons.find(item => !learned || item.ids.some(id => !learned(id))) ?? lessons[0];
+    <div className="mx-auto w-full min-w-0 max-w-4xl space-y-6 overflow-x-clip px-4 py-6 sm:px-8 sm:py-10">
+      <header className="space-y-2">
+        <p className="text-xs font-bold uppercase tracking-widest text-[var(--primary-strong)]">Java Backend · Fresher / Junior</p>
+        <h1 className="text-3xl font-bold tracking-tight">110 câu, 22 buổi</h1>
+        <p className="text-sm text-[var(--muted-strong)]">Mỗi buổi 5 câu. Thử trả lời trong 60 giây rồi mở từng câu để đối chiếu.</p>
+      </header>
+      <nav aria-label="Mức độ ôn tập" className="flex flex-wrap gap-2">
+        {levels.map(({ label, start, end }) => {
+          const group = lessons.slice(start, end);
+          const ids = group.flatMap(item => item.questions.map(q => q.id));
+          const next = canSave ? group.findIndex(item => item.questions.some(q => !progress.isLearned(q.id))) : 0;
+          const active = current >= start && current < end;
           return (
-            <button key={title} type="button" aria-pressed={!!selected} onClick={() => onSelect(next.view)}
-              className="flex min-w-0 w-full flex-wrap items-center justify-between gap-1 rounded-xl border border-[var(--border)] p-3 text-left text-sm font-bold text-[var(--foreground)] hover:border-[var(--primary)] aria-pressed:border-[var(--primary)] aria-pressed:bg-[var(--primary)]/10">
-              {title}
-              <span className="text-xs font-medium text-[var(--muted-strong)]">{progress(lessons.flatMap(item => [...item.ids]))}</span>
+            <button key={label} type="button" aria-pressed={active} onClick={() => navigate(start + Math.max(next, 0))}
+              className={action + " border border-[var(--border)] aria-pressed:border-[var(--primary)]"}>
+              {label}
+              <span className="text-xs font-normal">{canSave ? ids.filter(progress.isLearned).length + "/" : ""}{ids.length} câu</span>
             </button>
           );
         })}
-      </div>
-      {current ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" aria-label="Buổi trước" disabled={index === 0} onClick={() => onSelect(INTERVIEW_LESSONS[index - 1].view)}
-            className="rounded-lg border border-[var(--border)] p-2 disabled:opacity-30"><ChevronLeft size={18} /></button>
-          <select aria-label="Chọn buổi học" value={current.view} onChange={event => onSelect(INTERVIEW_LESSONS[event.target.selectedIndex].view)}
-            className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-sm font-semibold text-[var(--foreground)]">
-            {INTERVIEW_LESSONS.map((item, i) => (
-              <option key={item.view} value={item.view}>Buổi {i + 1} · {item.label}</option>
-            ))}
+      </nav>
+      <section aria-label="Buổi học" className="min-w-0 space-y-3">
+        <div className="flex min-w-0 items-center gap-1">
+          <button type="button" className={action} aria-label="Buổi trước" disabled={current === 0} onClick={() => navigate(current - 1)}>
+            <ChevronLeft size={18} />
+          </button>
+          <select aria-label="Chọn buổi học" className="min-w-0 w-full flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-3 font-semibold text-[var(--foreground)]"
+            value={current} onChange={event => navigate(Number(event.target.value))}>
+            {lessons.map((item, i) => <option key={item.label} value={i}>Buổi {i + 1} · {item.label}</option>)}
           </select>
-          <button type="button" aria-label="Buổi tiếp theo" disabled={index === INTERVIEW_LESSONS.length - 1} onClick={() => onSelect(INTERVIEW_LESSONS[index + 1].view)}
-            className="rounded-lg border border-[var(--border)] p-2 disabled:opacity-30"><ChevronRight size={18} /></button>
+          <button type="button" className={action} aria-label="Buổi tiếp theo" disabled={current === lessons.length - 1} onClick={() => navigate(current + 1)}>
+            <ChevronRight size={18} />
+          </button>
         </div>
-      ) : (
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="text-[var(--muted-strong)]">Ôn nhanh · 4 câu mỗi chủ đề</span>
-          {STARTER_SESSIONS.map(item => (
-            <button key={item.view} type="button" aria-pressed={quick === item} onClick={() => onSelect(item.view)}
-              className="inline-flex items-center gap-1 font-semibold text-[var(--primary)] hover:underline aria-pressed:underline">
-              {item.label} <ArrowRight size={14} />
-            </button>
-          ))}
-        </div>
-      )}
-    </section>
+        {progress.storageError && <p role="alert">Không thể lưu tiến độ. Hãy kiểm tra dung lượng và quyền lưu trữ.</p>}
+        {lesson.questions.map(({ id, title, drill, extra }, i) => {
+          const open = id === openId;
+          const learned = canSave && progress.isLearned(id);
+          const review = canSave && progress.isReview(id);
+          const bookmarked = canSave && progress.isBookmarked(id);
+          return (
+            <article key={id} id={"question-" + id} className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+              <h2>
+                <button type="button" aria-expanded={open} aria-controls={"answer-" + id}
+                  onClick={() => navigate(current, open ? undefined : id)}
+                  className="flex w-full min-w-0 items-center gap-3 px-4 py-5 text-left hover:bg-[var(--surface-hover)] sm:px-6">
+                  <span className="font-mono text-sm text-[var(--muted)]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="min-w-0 flex-1 text-base font-semibold leading-relaxed [overflow-wrap:anywhere] sm:text-lg">{title}</span>
+                  {learned && <CheckCircle2 aria-label="Đã hiểu" size={16} className="text-emerald-500" />}
+                  {review && <RotateCcw aria-label="Cần ôn lại" size={16} className="text-amber-500" />}
+                  {bookmarked && <Bookmark aria-label="Đã đánh dấu" size={16} />}
+                  <ChevronDown size={18} className={open ? "rotate-180" : ""} />
+                </button>
+              </h2>
+              <div hidden={!open} id={"answer-" + id} className="min-w-0 space-y-4 border-t border-[var(--border)] p-4 sm:p-6">
+                {open && <>
+                  <MarkdownContent markdown={drill} fullWidth />
+                  {extra && <MarkdownContent markdown={extra} fullWidth />}
+                  {/* The bank reads questionId from window.location on mount. */}
+                  <a href={"/interview/?questionId=" + id} className="inline-block text-sm font-semibold text-[var(--primary-strong)] hover:underline">
+                    Xem giải thích trong kho câu hỏi
+                  </a>
+                  <div className="flex flex-wrap gap-1 border-t border-[var(--border)] pt-3">
+                    <button type="button" className={action} aria-pressed={learned} onClick={() => canSave ? progress.toggleLearned(id) : requestLogin()}>
+                      <CheckCircle2 size={16} /> Đã hiểu
+                    </button>
+                    <button type="button" className={action} aria-pressed={review} onClick={() => canSave ? progress.toggleReview(id) : requestLogin()}>
+                      <RotateCcw size={16} /> Cần ôn lại
+                    </button>
+                    <button type="button" className={action} aria-pressed={bookmarked} onClick={() => canSave ? progress.toggleBookmark(id) : requestLogin()}>
+                      <Bookmark size={16} /> Đánh dấu
+                    </button>
+                  </div>
+                </>}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    </div>
   );
 }
