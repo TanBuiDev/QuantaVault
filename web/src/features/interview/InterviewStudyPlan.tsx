@@ -48,13 +48,13 @@ export function InterviewStudyPlan({ lessons }: { lessons: Lesson[] }) {
   }
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-4xl space-y-6 overflow-x-clip px-4 py-6 sm:px-8 sm:py-10">
+    <div data-interview-practice className="@container w-full min-w-0 space-y-4 overflow-x-clip sm:space-y-6">
       <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-widest text-[var(--primary-strong)]">Java Backend · Fresher / Junior</p>
-        <h1 className="text-3xl font-bold tracking-tight">110 câu, 22 buổi</h1>
+        <h1 className="text-[clamp(1.75rem,2.5cqi,2.75rem)] font-bold leading-tight tracking-tight">110 câu, 22 buổi</h1>
         <p className="text-sm text-[var(--muted-strong)]">Mỗi buổi 5 câu. Thử trả lời trong 60 giây rồi mở từng câu để đối chiếu.</p>
       </header>
-      <nav aria-label="Mức độ ôn tập" className="flex flex-wrap gap-2">
+      <nav aria-label="Mức độ ôn tập" className="grid min-w-0 w-full grid-cols-3 gap-1.5 @2xl:gap-3">
         {levels.map(({ label, start, end }) => {
           const group = lessons.slice(start, end);
           const ids = group.flatMap(item => item.questions.map(q => q.id));
@@ -62,15 +62,15 @@ export function InterviewStudyPlan({ lessons }: { lessons: Lesson[] }) {
           const active = current >= start && current < end;
           return (
             <button key={label} type="button" aria-pressed={active} onClick={() => navigate(start + Math.max(next, 0))}
-              className={action + " border border-[var(--border)] aria-pressed:border-[var(--primary)]"}>
-              {label}
-              <span className="text-xs font-normal">{canSave ? ids.filter(progress.isLearned).length + "/" : ""}{ids.length} câu</span>
+              className="flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-1 py-3 text-xs font-semibold text-[var(--muted-strong)] hover:bg-[var(--surface-hover)] aria-pressed:border-[var(--primary)] aria-pressed:bg-[var(--primary-soft)] aria-pressed:text-[var(--primary-strong)] @2xl:flex-row @2xl:justify-between @2xl:px-4 @2xl:text-sm @5xl:px-6 @5xl:py-4 @5xl:text-base">
+              <span>{label}</span>
+              <span className="text-xs font-normal tabular-nums @5xl:text-sm">{canSave ? ids.filter(progress.isLearned).length + "/" : ""}{ids.length} câu</span>
             </button>
           );
         })}
       </nav>
-      <section aria-label="Buổi học" className="min-w-0 space-y-3">
-        <div className="flex min-w-0 items-center gap-1">
+      <section aria-label="Buổi học" className="w-full min-w-0 space-y-3 @5xl:space-y-4">
+        <div className="flex min-w-0 items-center gap-1 @2xl:gap-3">
           <button type="button" className={action} aria-label="Buổi trước" disabled={current === 0} onClick={() => navigate(current - 1)}>
             <ChevronLeft size={18} />
           </button>
@@ -85,6 +85,7 @@ export function InterviewStudyPlan({ lessons }: { lessons: Lesson[] }) {
         {progress.storageError && <p role="alert">Không thể lưu tiến độ. Hãy kiểm tra dung lượng và quyền lưu trữ.</p>}
         {lesson.questions.map(({ id, title, drill, extra }, i) => {
           const open = id === openId;
+          const followUp = drill.indexOf("### Hỏi sâu thêm");
           const learned = canSave && progress.isLearned(id);
           const review = canSave && progress.isReview(id);
           const bookmarked = canSave && progress.isBookmarked(id);
@@ -93,9 +94,9 @@ export function InterviewStudyPlan({ lessons }: { lessons: Lesson[] }) {
               <h2>
                 <button type="button" aria-expanded={open} aria-controls={"answer-" + id}
                   onClick={() => navigate(current, open ? undefined : id)}
-                  className="flex w-full min-w-0 items-center gap-3 px-4 py-5 text-left hover:bg-[var(--surface-hover)] sm:px-6">
+                  className="flex w-full min-w-0 items-center gap-3 px-4 py-4 text-left hover:bg-[var(--surface-hover)] @2xl:px-6 @2xl:py-5 @5xl:gap-5 @5xl:py-6">
                   <span className="font-mono text-sm text-[var(--muted)]">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="min-w-0 flex-1 text-base font-semibold leading-relaxed [overflow-wrap:anywhere] sm:text-lg">{title}</span>
+                  <span className="min-w-0 flex-1 text-[clamp(1rem,1.3cqi,1.375rem)] font-semibold leading-relaxed [overflow-wrap:anywhere]">{title}</span>
                   {learned && <CheckCircle2 aria-label="Đã hiểu" size={16} className="text-emerald-500" />}
                   {review && <RotateCcw aria-label="Cần ôn lại" size={16} className="text-amber-500" />}
                   {bookmarked && <Bookmark aria-label="Đã đánh dấu" size={16} />}
@@ -104,7 +105,14 @@ export function InterviewStudyPlan({ lessons }: { lessons: Lesson[] }) {
               </h2>
               <div hidden={!open} id={"answer-" + id} className="min-w-0 space-y-4 border-t border-[var(--border)] p-4 sm:p-6">
                 {open && <>
-                  <MarkdownContent markdown={drill} fullWidth />
+                  {followUp > 0 ? (
+                    <div className="grid min-w-0 gap-5 @5xl:grid-cols-2 @5xl:gap-8">
+                      <div className="w-full min-w-0"><MarkdownContent markdown={drill.slice(0, followUp)} fullWidth /></div>
+                      <div className="w-full min-w-0 border-[var(--border)] @5xl:border-l @5xl:pl-8">
+                        <MarkdownContent markdown={drill.slice(followUp)} fullWidth />
+                      </div>
+                    </div>
+                  ) : <MarkdownContent markdown={drill} fullWidth />}
                   {extra && <MarkdownContent markdown={extra} fullWidth />}
                   {/* The bank reads questionId from window.location on mount. */}
                   <a href={"/interview/?questionId=" + id} className="inline-block text-sm font-semibold text-[var(--primary-strong)] hover:underline">
